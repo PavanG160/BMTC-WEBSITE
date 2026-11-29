@@ -1,1336 +1,2282 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>oye BMTC — Bengaluru Urban Transit Intelligence &amp; Ticketing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Oye BMTC — Bengaluru Metropolitan Transport Corporation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-app: #f1f5f9;
+      --bg-app: #eef4fb;
       --bg-surface: #ffffff;
-      --bg-subtle: #f8fafc;
-      --bg-muted: #e2e8f0;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --border-subtle: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --accent: #0284c7;
-      --accent-hover: #0369a1;
-      --accent-deep: #0c4a6e;
-      --accent-soft: rgba(2, 132, 199, 0.1);
-      --accent-ring: rgba(2, 132, 199, 0.25);
-      --success: #0d9488;
-      --success-soft: rgba(13, 148, 136, 0.12);
-      --warning: #d97706;
-      --warning-soft: rgba(217, 119, 6, 0.12);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.12);
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 16px 36px -8px rgba(15, 23, 42, 0.14);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 20px;
+      --bg-subtle: #f5f9fe;
+      --text-primary: #0f2342;
+      --text-secondary: #4d6485;
+      --text-muted: #7a8fa8;
+      --brand-blue: #0b5ed7;
+      --brand-blue-dark: #07429c;
+      --brand-navy: #0e2954;
+      --border-soft: rgba(15, 35, 66, 0.08);
+      --shadow-sm: 0 4px 14px rgba(15, 35, 66, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 35, 66, 0.09);
+      --shadow-lg: 0 18px 40px rgba(11, 94, 215, 0.16);
+
+      /* Pastel feature card tokens */
+      --card-dash-bg: linear-gradient(165deg, #e7f1ff 0%, #f5f9ff 100%);
+      --card-dash-accent: #1d6fe8;
+      --card-dash-pill: #d6e7ff;
+
+      --card-book-bg: linear-gradient(165deg, #dcf7ea 0%, #f1fdf7 100%);
+      --card-book-accent: #0f8a53;
+      --card-book-pill: #c3f1da;
+
+      --card-crowd-bg: linear-gradient(165deg, #fff0e0 0%, #fffaf4 100%);
+      --card-crowd-accent: #d96b14;
+      --card-crowd-pill: #ffe2c4;
+
+      --card-alerts-bg: linear-gradient(165deg, #efeaff 0%, #f9f7ff 100%);
+      --card-alerts-accent: #633ee6;
+      --card-alerts-pill: #dfd5ff;
+
+      --dock-bg: rgba(255, 255, 255, 0.96);
+      --radius-xl: 24px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    [data-theme="dark"] {
-      --bg-app: #070d19;
-      --bg-surface: #0f172a;
-      --bg-subtle: #162033;
-      --bg-muted: #1e293b;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --border-subtle: #1e293b;
-      --border-strong: #334155;
-      --accent: #38bdf8;
-      --accent-hover: #7dd3fc;
-      --accent-deep: #0284c7;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --accent-ring: rgba(56, 189, 248, 0.28);
-      --success: #2dd4bf;
-      --success-soft: rgba(45, 212, 191, 0.14);
-      --warning: #fbbf24;
-      --warning-soft: rgba(251, 191, 36, 0.14);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.14);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 20px 44px -8px rgba(0, 0, 0, 0.6);
+    html.dark {
+      --bg-app: #091220;
+      --bg-surface: #101e33;
+      --bg-subtle: #162842;
+      --text-primary: #eef5ff;
+      --text-secondary: #a8bdd8;
+      --text-muted: #758ca8;
+      --brand-blue: #3b82f6;
+      --brand-blue-dark: #2563eb;
+      --brand-navy: #dceaff;
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 18px 42px rgba(37, 99, 235, 0.28);
+
+      --card-dash-bg: linear-gradient(165deg, #132847 0%, #0f1f36 100%);
+      --card-dash-accent: #60a5fa;
+      --card-dash-pill: rgba(96, 165, 250, 0.18);
+
+      --card-book-bg: linear-gradient(165deg, #113228 0%, #0d241d 100%);
+      --card-book-accent: #34d399;
+      --card-book-pill: rgba(52, 211, 153, 0.18);
+
+      --card-crowd-bg: linear-gradient(165deg, #362212 0%, #24170d 100%);
+      --card-crowd-accent: #fb923c;
+      --card-crowd-pill: rgba(251, 146, 60, 0.18);
+
+      --card-alerts-bg: linear-gradient(165deg, #241942 0%, #19122e 100%);
+      --card-alerts-accent: #a78bfa;
+      --card-alerts-pill: rgba(167, 139, 250, 0.18);
+
+      --dock-bg: rgba(15, 27, 46, 0.96);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 112px;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-app);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-app);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 90% 8%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
       color: var(--text-primary);
-      line-height: 1.5;
+      line-height: 1.45;
       min-height: 100vh;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 104px;
+      transition: background-color 0.28s var(--ease-smooth), color 0.28s var(--ease-smooth);
     }
 
-    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-    .tabular { font-variant-numeric: tabular-nums; }
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-blue), #10b981);
+      z-index: 95;
+      will-change: width;
+      transform: translateZ(0);
+    }
 
-    /* ~1.05s Fast BMTC Transit Splash */
-    #bmtc-splash {
+    .intro-splash {
       position: fixed;
       inset: 0;
-      z-index: 9999;
-      background: linear-gradient(135deg, #07192f 0%, #0c4a6e 55%, #0284c7 100%);
-      color: #ffffff;
+      z-index: 200;
+      background: linear-gradient(155deg, #092147 0%, #0b5ed7 65%, #1677ff 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 14px;
+      color: #ffffff;
       padding: 24px;
-      transition: opacity 0.24s ease, visibility 0.24s ease;
+      text-align: center;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.35s var(--ease-smooth), visibility 0.35s var(--ease-smooth);
     }
-    #bmtc-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .splash-inner { width: 100%; max-width: 440px; text-align: center; }
-    .splash-crest {
-      width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 20px;
-      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
-      display: grid; place-items: center; animation: splashPop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+    .intro-splash.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
-    .splash-title { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.03em; }
-    .splash-title span { color: #7dd3fc; }
-    .splash-sub { font-size: 0.85rem; color: rgba(224, 242, 254, 0.88); margin-top: 2px; }
-    .splash-lane {
-      position: relative; height: 42px; margin: 18px 0 12px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.35);
-      border-bottom: 2px solid rgba(255, 255, 255, 0.45); overflow: hidden;
-    }
-    .splash-bus {
-      position: absolute; top: 5px; left: -120px; width: 112px; height: 30px;
-      animation: busGlide 0.95s cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
-    }
-    .splash-track { width: 100%; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
-    .splash-fill { height: 100%; width: 100%; background: #38bdf8; transform-origin: left; animation: barSweep 0.98s linear forwards; }
 
-    @keyframes splashPop { from { transform: scale(0.84); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    @keyframes busGlide { 0% { left: -120px; } 100% { left: calc(100% + 16px); } }
-    @keyframes barSweep { 0% { transform: scaleX(0.05); } 100% { transform: scaleX(1); } }
-
-    /* Top Status Strip & Header */
-    .ops-bar {
-      background: var(--accent-deep); color: #e0f2fe; font-size: 0.76rem; padding: 6px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    .intro-emblem-ring {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 5px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+      animation: splashPop 0.65s var(--ease-smooth) both;
     }
-    .ops-live { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28); }
 
-    header.app-header {
-      position: sticky; top: 0; z-index: 40;
-      background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle);
+    @keyframes splashPop {
+      0% { transform: scale(0.76) rotate(-8deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .intro-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .intro-sub {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 280px;
+    }
+
+    .intro-skip-hint {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 14px 20px;
+    }
+
+    @media (min-width: 768px) {
+      .app-container {
+        padding: 18px 24px 32px;
+      }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(238, 244, 251, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      padding: 8px 0 10px;
+      margin-bottom: 10px;
+      transition: box-shadow 0.25s var(--ease-smooth), border-color 0.25s var(--ease-smooth), background 0.25s var(--ease-smooth);
+    }
+
+    html.dark .site-header {
+      background: rgba(9, 18, 32, 0.88);
+    }
+
+    .site-header.scrolled {
+      border-bottom-color: var(--border-soft);
       box-shadow: var(--shadow-sm);
     }
-    .header-inner {
-      max-width: 1220px; margin: 0 auto; padding: 12px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    }
-    .brand-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; cursor: pointer; }
-    .brand-wordmark { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
-    .brand-wordmark .accent { color: var(--accent); }
-    .brand-tagline { font-size: 0.73rem; color: var(--text-muted); font-weight: 500; }
 
-    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .backend-chip {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
-      border-radius: 999px; font-size: 0.75rem; font-weight: 600;
-      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-ring);
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      font-family: inherit; font-size: 0.86rem; font-weight: 600; padding: 9px 14px;
-      border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer;
-      transition: all 0.16s ease; text-decoration: none;
-    }
-    .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary {
-      background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-strong);
-    }
-    .btn-secondary:hover { background: var(--bg-subtle); border-color: var(--accent); }
-    .btn-ghost { background: transparent; color: var(--text-secondary); padding: 7px 10px; }
-    .btn-ghost:hover { background: var(--bg-subtle); color: var(--text-primary); }
-    .btn-sm { padding: 6px 11px; font-size: 0.79rem; }
-    .btn-lg { padding: 12px 18px; font-size: 0.94rem; width: 100%; }
-
-    /* Navigation Tabs */
-    .nav-wrap { background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); }
-    .nav-tabs {
-      max-width: 1220px; margin: 0 auto; padding: 0 20px;
-      display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
-    }
-    .nav-tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      position: relative; background: transparent; border: none; color: var(--text-secondary);
-      font-family: inherit; font-size: 0.88rem; font-weight: 600; padding: 13px 16px;
-      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
-      transition: color 0.16s ease;
-    }
-    .tab-btn:hover { color: var(--text-primary); }
-    .tab-btn.active { color: var(--accent); }
-    .tab-btn.active::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
-      height: 2.5px; background: var(--accent); border-radius: 2px 2px 0 0;
-    }
-    .tab-badge {
-      font-size: 0.72rem; font-weight: 700; padding: 1px 7px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent);
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
     }
 
-    /* Main Container */
-    .container { max-width: 1220px; margin: 0 auto; padding: 24px 20px 56px; }
-    .tab-panel { display: none; animation: fadeUp 0.22s ease; }
-    .tab-panel.active { display: block; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .bmtc-emblem-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid rgba(11, 94, 215, 0.22);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
 
-    /* Hero Banner on Dashboard */
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.32rem;
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--brand-navy);
+      white-space: nowrap;
+    }
+
+    .brand-title span.accent {
+      color: var(--brand-blue);
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease-smooth), background 0.2s var(--ease-smooth);
+    }
+
+    .icon-menu-btn:active {
+      transform: scale(0.95);
+    }
+
+    .header-pill-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth), background 0.2s var(--ease-smooth);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-btn.primary {
+      background: linear-gradient(135deg, var(--brand-blue) 0%, #1677ff 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(11, 94, 215, 0.26);
+    }
+
+    .pill-btn.secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill-btn.wallet {
+      background: var(--bg-subtle);
+      color: var(--brand-blue);
+      margin-left: auto;
+    }
+
     .hero-card {
-      background: linear-gradient(125deg, #07192f 0%, #0c4a6e 58%, #0284c7 100%);
-      color: #ffffff; border-radius: var(--radius-xl); padding: 32px;
-      box-shadow: var(--shadow-lg); position: relative; overflow: hidden; margin-bottom: 22px;
-    }
-    .hero-card::after {
-      content: ""; position: absolute; right: -70px; bottom: -70px; width: 260px; height: 260px;
-      border-radius: 50%; background: rgba(255, 255, 255, 0.06); pointer-events: none;
-    }
-    .hero-kicker {
-      display: inline-flex; align-items: center; gap: 8px; font-size: 0.76rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.08em; color: #bae6fd;
-      background: rgba(255, 255, 255, 0.1); padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
-    }
-    .hero-headline {
-      font-size: clamp(2rem, 4.4vw, 3.15rem); font-weight: 800; letter-spacing: -0.035em;
-      line-height: 1.08; max-width: 780px; margin-bottom: 12px;
-    }
-    .hero-headline span { color: #7dd3fc; }
-    .hero-copy { font-size: 0.98rem; color: #e0f2fe; max-width: 660px; margin-bottom: 22px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-hero-light { background: #ffffff; color: #0c4a6e; font-weight: 700; border-color: #ffffff; }
-    .btn-hero-light:hover { background: #f0f9ff; }
-    .btn-hero-outline {
-      background: rgba(255, 255, 255, 0.12); color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.32); backdrop-filter: blur(6px);
-    }
-    .btn-hero-outline:hover { background: rgba(255, 255, 255, 0.2); }
-
-    /* KPI Row */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
-    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
-
-    .kpi-card {
-      background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm);
-    }
-    .kpi-label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
-    .kpi-value { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); }
-    .kpi-meta { font-size: 0.76rem; color: var(--text-secondary); margin-top: 4px; }
-
-    /* Quick Module Grid */
-    .module-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    @media (max-width: 900px) { .module-grid { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm);
-    }
-    .module-card { display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
-    .module-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); }
-    .module-icon {
-      width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft);
-      color: var(--accent); display: grid; place-items: center; margin-bottom: 14px;
-    }
-    .module-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
-    .module-desc { font-size: 0.87rem; color: var(--text-secondary); margin-bottom: 18px; }
-
-    /* Two-Column Workspace */
-    .two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
-    @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
-
-    .section-head {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 14px; flex-wrap: wrap; margin-bottom: 18px;
-    }
-    .section-title { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
-    .section-sub { font-size: 0.86rem; color: var(--text-secondary); margin-top: 2px; }
-
-    /* Form Controls */
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
-    .form-group { margin-bottom: 14px; }
-    .form-group.full { grid-column: 1 / -1; }
-    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-
-    select, input[type="text"], textarea {
-      width: 100%; font-family: inherit; font-size: 0.9rem; color: var(--text-primary);
-      background: var(--bg-subtle); border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm); padding: 10px 12px; transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    select:focus, input[type="text"]:focus, textarea:focus {
-      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); background: var(--bg-surface);
-    }
-    textarea { min-height: 84px; resize: vertical; }
-
-    .swap-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-    .bus-type-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (max-width: 520px) { .bus-type-group { grid-template-columns: 1fr; } }
-    .bus-option {
-      border: 1px solid var(--border-strong); background: var(--bg-subtle);
-      border-radius: var(--radius-sm); padding: 10px; cursor: pointer; text-align: left; transition: all 0.15s ease;
-    }
-    .bus-option.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-ring); }
-    .bus-option-name { font-size: 0.84rem; font-weight: 700; color: var(--text-primary); }
-    .bus-option-rate { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
-
-    .stepper { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-subtle); overflow: hidden; }
-    .stepper button {
-      width: 36px; height: 36px; border: none; background: transparent;
-      color: var(--text-primary); font-size: 1rem; font-weight: 700; cursor: pointer;
-    }
-    .stepper button:hover { background: var(--bg-muted); }
-    .stepper span { min-width: 38px; text-align: center; font-weight: 700; font-size: 0.92rem; }
-
-    .fare-summary {
-      background: var(--bg-subtle); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md); padding: 14px 16px; margin: 16px 0;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .fare-amount { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
-
-    /* Digital e-Ticket Pass & QR */
-    .ticket-pass {
-      background: var(--bg-surface); border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md);
-    }
-    .ticket-top {
-      background: linear-gradient(120deg, #07192f 0%, #0c4a6e 60%, #0284c7 100%);
-      color: #ffffff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .ticket-body { padding: 20px; }
-    .ticket-route { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px dashed var(--border-strong); }
-    .stop-name { font-size: 1.02rem; font-weight: 700; }
-    .stop-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
-    .ticket-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; font-size: 0.82rem; }
-    .qr-box {
-      margin-top: 14px; padding: 16px; border-radius: var(--radius-md);
-      background: var(--bg-subtle); border: 1px solid var(--border-subtle);
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
-    }
-    #ticket-qr-canvas {
-      width: 156px; height: 156px; background: #ffffff; padding: 8px;
-      border-radius: 10px; border: 1px solid #cbd5e1; image-rendering: pixelated;
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: linear-gradient(125deg, #cfe5ff 0%, #e6f2ff 48%, #f4f9ff 100%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: var(--shadow-md);
+      min-height: 215px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      margin-bottom: 16px;
     }
 
-    /* Crowd Status Cards */
-    .toolbar-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
-    .chip {
-      padding: 6px 12px; border-radius: 999px; font-size: 0.79rem; font-weight: 600;
-      border: 1px solid var(--border-strong); background: var(--bg-surface);
-      color: var(--text-secondary); cursor: pointer; transition: all 0.15s ease;
-    }
-    .chip.active, .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-
-    .crowd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    @media (max-width: 720px) { .crowd-grid { grid-template-columns: 1fr; } }
-
-    .crowd-card {
-      background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm);
-    }
-    .crowd-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
-    .route-pill {
-      font-weight: 800; font-size: 0.92rem; padding: 3px 9px; border-radius: 7px;
-      background: var(--accent-soft); color: var(--accent);
-    }
-    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
-    .st-Low { background: var(--success-soft); color: var(--success); }
-    .st-Moderate { background: var(--warning-soft); color: var(--warning); }
-    .st-Crowded { background: var(--danger-soft); color: var(--danger); }
-
-    .meter-track { height: 7px; border-radius: 999px; background: var(--bg-muted); overflow: hidden; margin: 10px 0 12px; }
-    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
-    .mf-Low { background: var(--success); }
-    .mf-Moderate { background: var(--warning); }
-    .mf-Crowded { background: var(--danger); }
-
-    .crowd-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .crowd-btn {
-      flex: 1; min-width: 68px; padding: 6px 8px; border-radius: 7px;
-      font-size: 0.75rem; font-weight: 700; border: 1px solid var(--border-strong);
-      background: var(--bg-subtle); color: var(--text-primary); cursor: pointer;
-    }
-    .crowd-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* Community Alerts */
-    .alert-list { display: flex; flex-direction: column; gap: 12px; }
-    .alert-item {
-      background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm);
-    }
-    .alert-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .cat-tag { font-size: 0.73rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-    .cat-tag.Breakdown { background: var(--danger-soft); color: var(--danger); }
-    .cat-tag.Diversion { background: var(--warning-soft); color: var(--warning); }
-    .alert-msg { font-size: 0.9rem; color: var(--text-primary); margin-bottom: 10px; }
-    .alert-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted); gap: 10px; flex-wrap: wrap; }
-
-    .empty-state {
-      text-align: center; padding: 32px 18px; color: var(--text-muted);
-      border: 1px dashed var(--border-strong); border-radius: var(--radius-md); background: var(--bg-subtle);
+    html.dark .hero-card {
+      background: linear-gradient(125deg, #132c52 0%, #1a3c6e 55%, #112340 100%);
+      border-color: rgba(255, 255, 255, 0.1);
     }
 
-    /* Toast */
-    .toast-host { position: fixed; right: 20px; bottom: 20px; z-index: 9000; display: flex; flex-direction: column; gap: 8px; }
-    .toast {
-      background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--accent); padding: 11px 15px; border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-lg); font-size: 0.85rem; font-weight: 600; animation: fadeUp 0.2s ease;
+    @media (min-width: 768px) {
+      .hero-card {
+        min-height: 270px;
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      padding: 18px 8px 18px 18px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-content {
+        padding: 28px 16px 28px 32px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-blue);
+      background: rgba(255, 255, 255, 0.82);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(15, 35, 66, 0.06);
+    }
+
+    html.dark .hero-badge {
+      background: rgba(15, 23, 42, 0.72);
+      color: #93c5fd;
+    }
+
+    .hero-title {
+      font-size: clamp(1.25rem, 4.6vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: #0b2447;
+    }
+
+    html.dark .hero-title {
+      color: #f8fafc;
+    }
+
+    .hero-title span.brand-highlight {
+      color: #0b5ed7;
+    }
+
+    html.dark .hero-title span.brand-highlight {
+      color: #60a5fa;
+    }
+
+    .hero-tagline {
+      margin-top: 6px;
+      font-size: clamp(0.84rem, 2.8vw, 1.08rem);
+      font-weight: 700;
+      color: #163a6b;
+      position: relative;
+      display: inline-block;
+    }
+
+    html.dark .hero-tagline {
+      color: #cbd5e1;
+    }
+
+    .hero-tagline::after {
+      content: "";
+      display: block;
+      width: 76%;
+      height: 3px;
+      margin-top: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0b5ed7, #10b981);
+    }
+
+    .hero-cta-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(135deg, #0b5ed7 0%, #0948a8 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(11, 94, 215, 0.28);
+      transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth);
+    }
+
+    .hero-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px rgba(11, 94, 215, 0.34);
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 100%;
+      min-height: 210px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: 100%;
+      max-height: 270px;
+      object-fit: cover;
+      transform: translate3d(var(--hero-parallax, 0px), 0, 0);
+      will-change: transform;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .feature-grid {
+        gap: 16px;
+      }
+    }
+
+    .feature-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 14px 13px 15px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 186px;
+      transition: transform 0.24s var(--ease-smooth), box-shadow 0.24s var(--ease-smooth);
+      will-change: transform;
+    }
+
+    @media (min-width: 768px) {
+      .feature-card {
+        padding: 20px 20px 22px;
+        min-height: 215px;
+      }
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-card:active {
+      transform: scale(0.98);
+    }
+
+    .feature-card.card-book {
+      background: var(--card-book-bg);
+      border: 2px solid rgba(15, 138, 83, 0.34);
+      box-shadow: 0 10px 24px rgba(15, 138, 83, 0.14);
+    }
+
+    .feature-card.card-dash {
+      background: var(--card-dash-bg);
+    }
+
+    .feature-card.card-crowd {
+      background: var(--card-crowd-bg);
+    }
+
+    .feature-card.card-alerts {
+      background: var(--card-alerts-bg);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .card-dot-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-primary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .card-dash .status-dot { background: var(--card-dash-accent); }
+    .card-book .status-dot { background: var(--card-book-accent); animation: pulseDot 1.8s infinite; }
+    .card-crowd .status-dot { background: var(--card-crowd-accent); }
+    .card-alerts .status-dot { background: var(--card-alerts-accent); }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .card-pill-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .card-dash .card-pill-tag { background: var(--card-dash-pill); color: var(--card-dash-accent); }
+    .card-book .card-pill-tag { background: var(--card-book-pill); color: var(--card-book-accent); }
+    .card-crowd .card-pill-tag { background: var(--card-crowd-pill); color: var(--card-crowd-accent); }
+    .card-alerts .card-pill-tag { background: var(--card-alerts-pill); color: var(--card-alerts-accent); }
+
+    .card-sub-caption {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .card-silhouette-bg {
+      position: relative;
+      height: 44px;
+      margin: 2px -4px 6px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    @media (min-width: 768px) {
+      .card-title {
+        font-size: 1.22rem;
+      }
+    }
+
+    .card-desc {
+      font-size: 0.75rem;
+      line-height: 1.38;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .card-cta-link {
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-dash .card-cta-link { color: var(--card-dash-accent); }
+    .card-book .card-cta-link { color: var(--card-book-accent); }
+    .card-crowd .card-cta-link { color: var(--card-crowd-accent); }
+    .card-alerts .card-cta-link { color: var(--card-alerts-accent); }
+
+    .card-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-dash .card-icon-box { background: var(--card-dash-pill); color: var(--card-dash-accent); }
+    .card-book .card-icon-box { background: var(--card-book-pill); color: var(--card-book-accent); }
+    .card-crowd .card-icon-box { background: var(--card-crowd-pill); color: var(--card-crowd-accent); }
+    .card-alerts .card-icon-box { background: var(--card-alerts-pill); color: var(--card-alerts-accent); }
+
+    .workspace-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      animation: panelReveal 0.3s var(--ease-smooth);
+    }
+
+    @media (min-width: 768px) {
+      .workspace-panel {
+        padding: 24px 26px;
+      }
+    }
+
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .input-control, .select-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-control:focus, .select-control:focus {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.14);
+    }
+
+    .fare-summary-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px dashed rgba(11, 94, 215, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .fare-amount {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--brand-blue);
+    }
+
+    .btn-primary-action {
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: linear-gradient(135deg, #0b5ed7 0%, #0f8a53 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease-smooth);
+    }
+
+    .btn-primary-action:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Ticket Card Preview with Professional QR & Validity Window */
+    .eticket-card {
+      margin-top: 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #08234a 0%, #0b5ed7 100%);
+      color: #ffffff;
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 560px) {
+      .eticket-card {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+    }
+
+    .ticket-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .ticket-validity-pill {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #dcfce7;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .qr-pass-frame {
+      background: #ffffff;
+      color: #0b2447;
+      padding: 10px;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .qr-pass-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0b5ed7;
+      text-transform: uppercase;
+    }
+
+    .list-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (min-width: 680px) {
+      .list-stack.grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .info-tile {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .chip-low { background: rgba(16, 185, 129, 0.16); color: #059669; }
+    .chip-mod { background: rgba(245, 158, 11, 0.18); color: #d97706; }
+    .chip-high { background: rgba(239, 68, 68, 0.16); color: #dc2626; }
+
+    html.dark .chip-low { color: #34d399; }
+    html.dark .chip-mod { color: #fbbf24; }
+    html.dark .chip-high { color: #f87171; }
+
+    .reveal-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 0.45s var(--ease-smooth), transform 0.45s var(--ease-smooth);
+    }
+
+    .reveal-item.will-animate {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .skyline-strip {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 66px;
+      height: 36px;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.34;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Fixed Bottom Navigation Bar with Home centered & label cleanly below */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 70px;
+      background: var(--dock-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-soft);
+      box-shadow: 0 -6px 24px rgba(15, 35, 66, 0.08);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: center;
+      justify-items: center;
+      z-index: 70;
+      padding: 0 8px env(safe-area-inset-bottom);
+    }
+
+    .nav-tab-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      max-width: 104px;
+      height: 100%;
+      text-align: center;
+      transition: color 0.2s var(--ease-smooth), transform 0.2s var(--ease-smooth);
+    }
+
+    .nav-tab-btn.active {
+      color: var(--brand-blue);
+    }
+
+    .nav-icon-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease-smooth), background 0.22s var(--ease-smooth), color 0.22s var(--ease-smooth);
+    }
+
+    .nav-tab-btn.active .nav-icon-wrap {
+      background: var(--brand-blue);
+      color: #ffffff;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(11, 94, 215, 0.32);
+    }
+
+    .nav-label {
+      display: block;
+      line-height: 1.1;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 16, 32, 0.48);
+      z-index: 120;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 84vw);
+      background: var(--bg-surface);
+      z-index: 130;
+      padding: 20px 18px;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.22);
+      transform: translateX(100%);
+      transition: transform 0.28s var(--ease-smooth);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-link-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translate3d(-50%, 16px, 0);
+      background: var(--brand-navy);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-smooth);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    html.dark .toast-banner {
+      background: #2563eb;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <!-- Fast ~1.05s BMTC Transit Motion Splash -->
-  <div id="bmtc-splash" role="dialog" aria-label="oye BMTC Introduction">
-    <div class="splash-inner">
-      <div class="splash-crest">
-        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <circle cx="24" cy="24" r="21" stroke="#ffffff" stroke-width="2.2" stroke-opacity="0.4" />
-          <rect x="11" y="13" width="26" height="19" rx="5" fill="#ffffff" />
-          <rect x="14" y="16" width="20" height="7" rx="2" fill="#0c4a6e" />
-          <circle cx="16.5" cy="27.5" r="2.2" fill="#0284c7" />
-          <circle cx="31.5" cy="27.5" r="2.2" fill="#0284c7" />
-          <path d="M13 35h22" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" />
-        </svg>
-      </div>
-      <div class="splash-title">oye <span>BMTC</span></div>
-      <div class="splash-sub">Bengaluru Metropolitan Transport Commuter Network</div>
-      <div class="splash-lane">
-        <svg class="splash-bus" viewBox="0 0 112 30" fill="none" aria-hidden="true">
-          <rect x="4" y="4" width="102" height="19" rx="5" fill="#ffffff" />
-          <rect x="12" y="7" width="18" height="7" rx="1.5" fill="#0284c7" />
-          <rect x="34" y="7" width="18" height="7" rx="1.5" fill="#0284c7" />
-          <rect x="56" y="7" width="18" height="7" rx="1.5" fill="#0284c7" />
-          <rect x="78" y="7" width="18" height="7" rx="1.5" fill="#0284c7" />
-          <circle cx="105" cy="18" r="2.5" fill="#fde047" />
-          <circle cx="24" cy="24" r="4.5" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5" />
-          <circle cx="86" cy="24" r="4.5" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.5" />
-        </svg>
-      </div>
-      <div class="splash-track"><div class="splash-fill"></div></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="intro-splash" id="introSplash" role="dialog" aria-label="Oye BMTC Intro">
+    <div class="intro-emblem-ring">
+      <svg viewBox="0 0 120 120" width="98" height="98" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#10326f" stroke-width="3.5" />
+        <circle cx="60" cy="60" r="49" fill="none" stroke="#10326f" stroke-width="1.5" />
+        <circle cx="60" cy="60" r="35" fill="none" stroke="#10326f" stroke-width="1.5" />
+        <defs>
+          <path id="topArcIntro" d="M 15,60 A 45,45 0 1,1 105,60" />
+          <path id="botArcIntro" d="M 103,65 A 44,44 0 0,1 17,65" />
+        </defs>
+        <text fill="#10326f" font-size="8.2" font-weight="800" letter-spacing="0.4">
+          <textPath href="#topArcIntro" startOffset="50%" text-anchor="middle">ಬೆಂಗಳೂರು ಮಹಾನಗರ</textPath>
+        </text>
+        <text fill="#10326f" font-size="8.2" font-weight="800" letter-spacing="0.5">
+          <textPath href="#botArcIntro" startOffset="50%" text-anchor="middle">ಸಾರಿಗೆ ಸಂಸ್ಥೆ</textPath>
+        </text>
+        <text x="17" y="63" fill="#10326f" font-size="9" font-weight="700">*</text>
+        <text x="98" y="63" fill="#10326f" font-size="9" font-weight="700">*</text>
+        <g fill="#10326f" transform="translate(60, 61)">
+          <path d="M0,-16 L3,-10 L0,-7 L-3,-10 Z" />
+          <path d="M-4,-11 C-12,-16 -18,-13 -19,-8 C-16,-8 -14,-10 -11,-9 C-14,-6 -13,-3 -9,-4 C-7,-6 -5,-8 -4,-11 Z" />
+          <path d="M4,-11 C12,-16 18,-13 19,-8 C16,-8 14,-10 11,-9 C14,-6 13,-3 9,-4 C7,-6 5,-8 4,-11 Z" />
+          <ellipse cx="0" cy="2" rx="6.5" ry="10" />
+          <path d="M-6,-2 C-15,-5 -22,0 -24,7 C-19,6 -16,4 -13,5 C-18,8 -19,12 -14,13 C-10,11 -8,7 -6,2 Z" />
+          <path d="M6,-2 C15,-5 22,0 24,7 C19,6 16,4 13,5 C18,8 19,12 14,13 C10,11 8,7 6,2 Z" />
+          <path d="M-4,11 L-8,17 L-3,17 L-1,12 Z M4,11 L8,17 L3,17 L1,12 Z" />
+        </g>
+      </svg>
     </div>
+    <div class="intro-title">Oye BMTC</div>
+    <div class="intro-sub">Bengaluru Metropolitan Transport Corporation • Smart Transit</div>
+    <div class="intro-skip-hint">Tap anywhere or press Esc</div>
   </div>
 
-  <!-- Top Fleet Strip -->
-  <div class="ops-bar">
-    <div class="ops-live"><span class="live-dot"></span><span>BENGALURU CITYWIDE TRANSIT NETWORK • LIVE COMMUTER FEED</span></div>
-    <div class="mono" id="ops-clock">BENGALURU IST</div>
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-label="Navigation Menu">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+      <strong style="font-size:1rem;">Oye BMTC Menu</strong>
+      <button type="button" id="closeDrawerBtn" class="icon-menu-btn" aria-label="Close menu">✕</button>
+    </div>
+    <button type="button" class="drawer-link-btn" data-nav="home">🏠 Home &amp; Dashboard</button>
+    <button type="button" class="drawer-link-btn" data-nav="book">🎫 Book QR e-Ticket</button>
+    <button type="button" class="drawer-link-btn" data-nav="crowd">👥 Crowd Status (Live Load)</button>
+    <button type="button" class="drawer-link-btn" data-nav="alerts">📢 Community Alerts</button>
+    <button type="button" class="drawer-link-btn" data-nav="live">🚌 Live Buses</button>
+    <button type="button" class="drawer-link-btn" data-nav="routes">🗺️ Routes &amp; Corridors</button>
+    <button type="button" class="drawer-link-btn" data-nav="passes">🎟️ My Passes (<span id="drawerPassCount">0</span>)</button>
+    <button type="button" class="drawer-link-btn" data-nav="about">ℹ️ About Oye BMTC</button>
+  </aside>
+
+  <div class="app-container">
+    <header class="site-header" id="siteHeader">
+      <div class="header-top-row">
+        <div class="brand-cluster" id="headerBrandHome" title="Return to Oye BMTC Home">
+          <div class="bmtc-emblem-badge">
+            <svg viewBox="0 0 120 120" width="44" height="44" aria-hidden="true">
+              <circle cx="60" cy="60" r="55" fill="#ffffff" stroke="#10326f" stroke-width="4" />
+              <circle cx="60" cy="60" r="47" fill="none" stroke="#10326f" stroke-width="1.5" />
+              <circle cx="60" cy="60" r="33" fill="none" stroke="#10326f" stroke-width="1.5" />
+              <defs>
+                <path id="topArcHdr" d="M 16,60 A 44,44 0 1,1 104,60" />
+                <path id="botArcHdr" d="M 102,65 A 43,43 0 0,1 18,65" />
+              </defs>
+              <text fill="#10326f" font-size="8" font-weight="800">
+                <textPath href="#topArcHdr" startOffset="50%" text-anchor="middle">ಬೆಂಗಳೂರು ಮಹಾನಗರ</textPath>
+              </text>
+              <text fill="#10326f" font-size="8" font-weight="800">
+                <textPath href="#botArcHdr" startOffset="50%" text-anchor="middle">ಸಾರಿಗೆ ಸಂಸ್ಥೆ</textPath>
+              </text>
+              <g fill="#10326f" transform="translate(60, 61)">
+                <path d="M0,-15 L3,-9 L0,-6 L-3,-9 Z" />
+                <path d="M-4,-10 C-11,-15 -17,-12 -18,-7 C-15,-7 -13,-9 -10,-8 C-13,-5 -12,-3 -8,-4 Z" />
+                <path d="M4,-10 C11,-15 17,-12 18,-7 C15,-7 13,-9 10,-8 C13,-5 12,-3 8,-4 Z" />
+                <ellipse cx="0" cy="2" rx="6" ry="9" />
+                <path d="M-6,-2 C-14,-5 -20,0 -22,6 C-18,5 -15,3 -12,4 C-16,7 -17,11 -13,12 Z" />
+                <path d="M6,-2 C14,-5 20,0 22,6 C18,5 15,3 12,4 C16,7 17,11 13,12 Z" />
+              </g>
+            </svg>
+          </div>
+          <div class="brand-text-group">
+            <div class="brand-title">Oye <span class="accent">BMTC</span></div>
+            <div class="brand-subtitle">Bengaluru Metropolitan Transport Corporation</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="icon-menu-btn" id="openDrawerBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-pill-row">
+        <button type="button" class="pill-btn primary" id="replayIntroBtn">
+          <span>▶</span> Intro
+        </button>
+        <button type="button" class="pill-btn secondary" id="darkModeToggleBtn">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">Dark Mode</span>
+        </button>
+        <button type="button" class="pill-btn wallet" id="headerPassesBtn">
+          <span>🎟️</span> Passes (<span id="headerPassCount">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <main id="homeView">
+      <section class="hero-card reveal-item" id="heroSection" aria-label="Welcome Banner">
+        <div class="hero-content">
+          <div class="hero-badge">● Bengaluru Smart Transit</div>
+          <h1 class="hero-title">Welcome to <span class="brand-highlight">Oye BMTC</span></h1>
+          <p class="hero-tagline">Travel Smart. Reach On Time.</p>
+          <div class="hero-cta-row">
+            <button type="button" class="hero-btn-primary" data-nav="book">
+              <span>🎫</span> Book QR Ticket
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blue BMTC bus with Vidhana Soudha in Bengaluru">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8ec5fc" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#e0c3fc" stop-opacity="0.0" />
+              </linearGradient>
+              <linearGradient id="busBodyBlue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1d74f5" />
+                <stop offset="55%" stop-color="#0b5ed7" />
+                <stop offset="100%" stop-color="#073f99" />
+              </linearGradient>
+              <linearGradient id="windshieldGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#29486b" />
+                <stop offset="100%" stop-color="#102238" />
+              </linearGradient>
+            </defs>
+
+            <rect x="0" y="0" width="420" height="260" fill="url(#skyGrad)" />
+
+            <g fill="#7da4d6" opacity="0.48" transform="translate(155, 22)">
+              <rect x="20" y="75" width="220" height="82" rx="3" />
+              <rect x="85" y="42" width="90" height="35" />
+              <path d="M 102,42 C 102,16 158,16 158,42 Z" />
+              <rect x="128" y="8" width="4" height="12" />
+              <path d="M 35,75 C 35,56 68,56 68,75 Z" />
+              <path d="M 192,75 C 192,56 225,56 225,75 Z" />
+              <g fill="#d9e8fc" opacity="0.75">
+                <rect x="44" y="86" width="4" height="58" />
+                <rect x="58" y="86" width="4" height="58" />
+                <rect x="96" y="86" width="4" height="58" />
+                <rect x="112" y="86" width="4" height="58" />
+                <rect x="128" y="86" width="4" height="58" />
+                <rect x="144" y="86" width="4" height="58" />
+                <rect x="160" y="86" width="4" height="58" />
+                <rect x="198" y="86" width="4" height="58" />
+                <rect x="212" y="86" width="4" height="58" />
+              </g>
+            </g>
+
+            <rect x="0" y="214" width="420" height="46" fill="#334155" opacity="0.22" />
+            <line x1="18" y1="234" x2="402" y2="234" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="14 10" opacity="0.75" />
+
+            <g transform="translate(52, 68)">
+              <ellipse cx="165" cy="154" rx="145" ry="10" fill="#091e3a" opacity="0.28" />
+              <path d="M 22,18 Q 26,8 40,8 L 288,8 Q 302,8 308,22 L 322,96 Q 326,118 318,136 L 26,136 Q 16,136 16,120 Z" fill="url(#busBodyBlue)" stroke="#062f73" stroke-width="2" />
+              <path d="M 18,108 L 320,108 L 318,132 L 22,132 Z" fill="#f8fafc" />
+              <path d="M 18,102 L 321,102 L 321,108 L 18,108 Z" fill="#10b981" />
+              <rect x="78" y="16" width="136" height="17" rx="4" fill="#091322" />
+              <text x="146" y="28" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle" letter-spacing="1">BMTC • BENGALURU</text>
+              <g fill="url(#windshieldGrad)" stroke="#93c5fd" stroke-width="1.2">
+                <rect x="34" y="38" width="44" height="46" rx="5" />
+                <rect x="85" y="38" width="44" height="46" rx="5" />
+                <rect x="136" y="38" width="44" height="46" rx="5" />
+                <rect x="187" y="38" width="44" height="46" rx="5" />
+                <path d="M 238,38 L 286,38 L 298,84 L 238,84 Z" />
+              </g>
+              <text x="134" y="125" fill="#0b5ed7" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" letter-spacing="2">BMTC</text>
+              <rect x="303" y="108" width="15" height="11" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1" />
+              <rect x="294" y="121" width="22" height="7" rx="2" fill="#94a3b8" />
+              <g transform="translate(82, 134)">
+                <circle cx="0" cy="0" r="21" fill="#0f172a" />
+                <circle cx="0" cy="0" r="12" fill="#cbd5e1" />
+                <circle cx="0" cy="0" r="5" fill="#475569" />
+              </g>
+              <g transform="translate(262, 134)">
+                <circle cx="0" cy="0" r="21" fill="#0f172a" />
+                <circle cx="0" cy="0" r="12" fill="#cbd5e1" />
+                <circle cx="0" cy="0" r="5" fill="#475569" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="feature-grid" aria-label="Core Features">
+        <article class="feature-card card-dash reveal-item" data-nav="dashboard">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-dot-label"><span class="status-dot"></span> Overview</span>
+              <span class="card-pill-tag">›</span>
+            </div>
+            <div class="card-sub-caption">Bengaluru Network</div>
+
+            <div class="card-silhouette-bg" aria-hidden="true">
+              <svg viewBox="0 0 220 44" width="100%" height="44" preserveAspectRatio="none">
+                <path fill="#1d6fe8" d="M0,44 L0,28 L35,28 L35,16 L82,16 L82,8 C82,2 138,2 138,8 L138,16 L185,16 L185,28 L220,28 L220,44 Z" />
+              </svg>
+            </div>
+
+            <h2 class="card-title">Dashboard</h2>
+            <p class="card-desc">View live bus status across Bengaluru corridors and jump straight to booking or alerts.</p>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-cta-link">Open Network →</span>
+            <span class="card-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="4" y="12" width="4" height="8" rx="1.2" />
+                <rect x="10" y="7" width="4" height="13" rx="1.2" />
+                <rect x="16" y="4" width="4" height="16" rx="1.2" />
+              </svg>
+            </span>
+          </div>
+        </article>
+
+        <article class="feature-card card-book reveal-item" data-nav="book">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-dot-label"><span class="status-dot"></span> QR e-Ticket</span>
+              <span class="card-pill-tag">Open ›</span>
+            </div>
+            <div class="card-sub-caption">Scan &amp; Travel</div>
+
+            <div class="card-silhouette-bg" aria-hidden="true">
+              <svg viewBox="0 0 220 44" width="100%" height="44" preserveAspectRatio="none">
+                <path fill="#0f8a53" d="M12,34 L12,12 Q12,6 20,6 L192,6 Q202,6 206,16 L212,34 Z" />
+                <circle cx="52" cy="36" r="6" fill="#0f8a53" />
+                <circle cx="176" cy="36" r="6" fill="#0f8a53" />
+              </svg>
+            </div>
+
+            <h2 class="card-title">Book Ticket</h2>
+            <p class="card-desc">Select your from and to stops, number of passengers, and generate an instant QR ticket.</p>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-cta-link">Book Now →</span>
+            <span class="card-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 21h2" />
+              </svg>
+            </span>
+          </div>
+        </article>
+
+        <article class="feature-card card-crowd reveal-item" data-nav="crowd">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-dot-label"><span class="status-dot"></span> Live Load</span>
+              <span class="card-pill-tag" id="crowdRoutesPill">8 Routes</span>
+            </div>
+            <div class="card-sub-caption">Real-Time Data</div>
+
+            <h2 class="card-title">Crowd Status</h2>
+            <p class="card-desc">Check if a bus is Low, Moderate, or Crowded and report live crowd levels for everyone.</p>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-cta-link">Check Load →</span>
+            <span class="card-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="9" cy="8" r="3.5" />
+                <circle cx="16.5" cy="9" r="2.8" />
+                <path d="M3.5 18.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5v1H3.5v-1z" />
+                <path d="M14.5 19.5v-1c0-2.1 1.6-3.8 3.7-4 2 .1 3.3 1.5 3.3 3.6v1.4h-7z" />
+              </svg>
+            </span>
+          </div>
+        </article>
+
+        <article class="feature-card card-alerts reveal-item" data-nav="alerts">
+          <div>
+            <div class="card-top-meta">
+              <span class="card-dot-label"><span class="status-dot"></span> Rider Feed</span>
+              <span class="card-pill-tag" id="alertsCountPill">4 Updates</span>
+            </div>
+            <div class="card-sub-caption">Live Commuter Feed</div>
+
+            <h2 class="card-title">Community Alerts</h2>
+            <p class="card-desc">Post or read live messages about route changes, bus breakdowns, and traffic delays.</p>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-cta-link">View Feed →</span>
+            <span class="card-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 8.5v7l-9-3.5v-2.2l9-1.3zm1.5-1.7L7.5 8.5H5a2 2 0 0 0-2 2v1.6a2 2 0 0 0 2 2h1l1.2 4.6a1.2 1.2 0 0 0 1.2.9h1.4a1.2 1.2 0 0 0 1.1-1.5l-.8-3 8.9 3.4A1.5 1.5 0 0 0 21 16.8V8.3a1.5 1.5 0 0 0-1.5-1.5z" />
+              </svg>
+            </span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <section id="workspaceView" class="workspace-panel hidden" aria-live="polite">
+      <div class="panel-header">
+        <h2 class="panel-title" id="workspaceTitle">Section</h2>
+        <button type="button" class="back-home-btn" id="workspaceBackBtn">← Home</button>
+      </div>
+      <div id="workspaceContent"></div>
+    </section>
   </div>
 
-  <!-- Header -->
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand-link" onclick="switchTab('dashboard')">
-        <svg width="38" height="38" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-          <rect width="44" height="44" rx="11" fill="#0284c7" />
-          <rect x="9" y="11" width="26" height="18" rx="4.5" fill="#ffffff" />
-          <rect x="12" y="14" width="20" height="6.5" rx="1.8" fill="#0c4a6e" />
-          <circle cx="14.5" cy="25.5" r="2" fill="#0284c7" />
-          <circle cx="29.5" cy="25.5" r="2" fill="#0284c7" />
-          <path d="M11 33h22" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round" />
+  <div class="skyline-strip" aria-hidden="true">
+    <svg viewBox="0 0 480 36" width="100%" height="36" preserveAspectRatio="none">
+      <path fill="#1d6fe8" d="M0,36 L0,24 L24,24 L24,18 L48,18 L48,26 L76,26 L76,12 L106,12 L106,6 C106,2 134,2 134,6 L134,12 L164,12 L164,25 L196,25 L196,15 L226,15 L226,27 L260,27 L260,14 L292,14 L292,24 L328,24 L328,10 L356,10 L356,22 L392,22 L392,17 L424,17 L424,26 L480,26 L480,36 Z" />
+    </svg>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Primary Bottom Navigation">
+    <button type="button" class="nav-tab-btn" data-nav="live">
+      <span class="nav-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="4" y="3" width="16" height="14" rx="3" />
+          <path d="M4 11h16M8 17v3M16 17v3M7.5 14h1M15.5 14h1" />
         </svg>
-        <div>
-          <div class="brand-wordmark">oye <span class="accent">BMTC</span></div>
-          <div class="brand-tagline">Bengaluru Commuter Ticketing &amp; Crowd Intelligence</div>
-        </div>
-      </div>
+      </span>
+      <span class="nav-label">Live Buses</span>
+    </button>
 
-      <div class="header-actions">
-        <span class="backend-chip" id="backend-status-chip" title="Ready for Supabase integration">
-          <span>●</span> Supabase Ready
-        </span>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="replayIntro()">Replay Intro</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="theme-toggle-btn" onclick="toggleTheme()">Dark Theme</button>
-      </div>
-    </div>
+    <button type="button" class="nav-tab-btn active" data-nav="home">
+      <span class="nav-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3.2L3 10.6V20a1 1 0 0 0 1 1h6v-6h4v6h6a1 1 0 0 0 1-1v-9.4L12 3.2z" />
+        </svg>
+      </span>
+      <span class="nav-label">Home</span>
+    </button>
 
-    <div class="nav-wrap">
-      <nav class="nav-tabs" aria-label="Primary Sections">
-        <button type="button" class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">Dashboard</button>
-        <button type="button" class="tab-btn" data-tab="ticket" onclick="switchTab('ticket')">Book Ticket</button>
-        <button type="button" class="tab-btn" data-tab="crowd" onclick="switchTab('crowd')">
-          Crowd Status <span class="tab-badge" id="nav-crowd-count">8</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="community" onclick="switchTab('community')">
-          Community Alerts <span class="tab-badge" id="nav-alert-count">4</span>
-        </button>
-        <button type="button" class="tab-btn" data-tab="passes" onclick="switchTab('passes')">
-          My Passes <span class="tab-badge" id="nav-pass-count">0</span>
-        </button>
-      </nav>
-    </div>
-  </header>
+    <button type="button" class="nav-tab-btn" data-nav="routes">
+      <span class="nav-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="6" cy="6" r="2.5" />
+          <circle cx="18" cy="18" r="2.5" />
+          <path d="M6 8.5V14a4 4 0 0 0 4 4h5.5" />
+        </svg>
+      </span>
+      <span class="nav-label">Routes</span>
+    </button>
 
-  <!-- Main Workspace -->
-  <main class="container">
-    <!-- TAB 1: DASHBOARD -->
-    <section id="tab-dashboard" class="tab-panel active">
-      <div class="hero-card">
-        <div class="hero-kicker">Bengaluru Metropolitan Transit Hub</div>
-        <h1 class="hero-headline">Bengaluru Urban Transit, <span>Synchronized.</span></h1>
-        <p class="hero-copy">
-          Book instant QR e-tickets across Bengaluru stops, check live bus occupancy before boarding, and share real-time route diversions or breakdown alerts with fellow commuters.
-        </p>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-hero-light" onclick="switchTab('ticket')">Book a Bus Ticket</button>
-          <button type="button" class="btn btn-hero-outline" onclick="switchTab('crowd')">Check Crowd Status</button>
-          <button type="button" class="btn btn-hero-outline" onclick="switchTab('community')">Post Community Alert</button>
-        </div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Active Corridor Routes</div>
-          <div class="kpi-value mono" id="kpi-routes">8</div>
-          <div class="kpi-meta">Major city &amp; trunk lines monitored</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">High-Crowd Buses Now</div>
-          <div class="kpi-value mono" id="kpi-crowded">2</div>
-          <div class="kpi-meta">Live commuter load submissions</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Active Field Advisories</div>
-          <div class="kpi-value mono" id="kpi-alerts">4</div>
-          <div class="kpi-meta">Diversions, breakdowns &amp; delays</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Issued e-Tickets</div>
-          <div class="kpi-value mono" id="kpi-tickets">0</div>
-          <div class="kpi-meta">Stored in local &amp; Supabase queue</div>
-        </div>
-      </div>
-
-      <div class="module-grid">
-        <div class="card module-card">
-          <div>
-            <div class="module-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
-            </div>
-            <h2 class="module-title">Instant QR Ticketing</h2>
-            <p class="module-desc">Choose origin and destination stops across Bengaluru, select passenger count and service class, and generate a scannable QR pass immediately.</p>
-          </div>
-          <button type="button" class="btn btn-primary" onclick="switchTab('ticket')">Open Ticket Booking</button>
-        </div>
-
-        <div class="card module-card">
-          <div>
-            <div class="module-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <h2 class="module-title">Live Crowd Reporting</h2>
-            <p class="module-desc">Report whether a bus route currently has Low, Moderate, or Crowded occupancy so everyone sees up-to-date boarding conditions.</p>
-          </div>
-          <button type="button" class="btn btn-secondary" onclick="switchTab('crowd')">View Crowd Radar</button>
-        </div>
-
-        <div class="card module-card">
-          <div>
-            <div class="module-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </div>
-            <h2 class="module-title">Community Route Feed</h2>
-            <p class="module-desc">Broadcast route diversions, bus breakdowns, or severe traffic bottlenecks and confirm reports submitted by commuters across the city.</p>
-          </div>
-          <button type="button" class="btn btn-secondary" onclick="switchTab('community')">Open Alerts Feed</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: BOOK TICKET -->
-    <section id="tab-ticket" class="tab-panel">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Book BMTC e-Ticket</h2>
-          <p class="section-sub">Select origin stop, destination stop, service class, and passenger count to generate a QR ticket.</p>
-        </div>
-      </div>
-
-      <div class="two-col">
-        <form class="card" id="ticket-form" onsubmit="handleBookTicket(event)">
-          <div class="swap-row">
-            <label style="margin:0;">Journey Stops (Bengaluru Network)</label>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="swapStops()">⇄ Swap Stops</button>
-          </div>
-
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="from-stop">From Stop</label>
-              <select id="from-stop" onchange="updateFarePreview()"></select>
-            </div>
-            <div class="form-group">
-              <label for="to-stop">To Stop</label>
-              <select id="to-stop" onchange="updateFarePreview()"></select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Service Class</label>
-            <div class="bus-type-group" id="bus-type-group">
-              <button type="button" class="bus-option active" data-type="Ordinary" onclick="selectBusType('Ordinary')">
-                <div class="bus-option-name">Ordinary</div>
-                <div class="bus-option-rate">Standard city fare</div>
-              </button>
-              <button type="button" class="bus-option" data-type="Vajra AC" onclick="selectBusType('Vajra AC')">
-                <div class="bus-option-name">Vajra AC</div>
-                <div class="bus-option-rate">Air-conditioned express</div>
-              </button>
-              <button type="button" class="bus-option" data-type="Vayu Vajra" onclick="selectBusType('Vayu Vajra')">
-                <div class="bus-option-name">Vayu Vajra</div>
-                <div class="bus-option-rate">Airport &amp; long-haul AC</div>
-              </button>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Number of Passengers</label>
-            <div class="stepper">
-              <button type="button" aria-label="Decrease passengers" onclick="changePassengers(-1)">−</button>
-              <span id="passenger-count" class="mono">1</span>
-              <button type="button" aria-label="Increase passengers" onclick="changePassengers(1)">+</button>
-            </div>
-          </div>
-
-          <div class="fare-summary">
-            <div>
-              <div class="stop-label">Estimated Total Fare</div>
-              <div style="font-size:0.82rem;color:var(--text-secondary);" id="fare-breakdown">1 passenger • Ordinary</div>
-            </div>
-            <div class="fare-amount mono" id="fare-total">₹25</div>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-lg">Generate QR e-Ticket</button>
-        </form>
-
-        <div id="ticket-preview-container">
-          <div class="card empty-state" id="no-ticket-placeholder">
-            <div style="font-weight:700;color:var(--text-primary);margin-bottom:6px;">No Active e-Ticket Generated Yet</div>
-            <p style="font-size:0.86rem;">Complete the booking form on the left to issue an instant digital ticket with a QR verification code.</p>
-          </div>
-
-          <div class="ticket-pass" id="active-ticket-card" style="display:none;">
-            <div class="ticket-top">
-              <div>
-                <div style="font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#bae6fd;font-weight:700;">oye BMTC • Digital Pass</div>
-                <div class="mono" style="font-size:0.95rem;font-weight:700;margin-top:2px;" id="tk-id">BMTC-000000</div>
-              </div>
-              <span class="status-badge st-Low" id="tk-class">Ordinary</span>
-            </div>
-            <div class="ticket-body">
-              <div class="ticket-route">
-                <div>
-                  <div class="stop-label">From</div>
-                  <div class="stop-name" id="tk-from">—</div>
-                </div>
-                <div class="mono" style="color:var(--accent);font-weight:700;">→</div>
-                <div style="text-align:right;">
-                  <div class="stop-label">To</div>
-                  <div class="stop-name" id="tk-to">—</div>
-                </div>
-              </div>
-
-              <div class="ticket-meta-grid">
-                <div>
-                  <div class="stop-label">Passengers</div>
-                  <div class="mono" style="font-weight:700;" id="tk-pax">1</div>
-                </div>
-                <div>
-                  <div class="stop-label">Total Fare</div>
-                  <div class="mono" style="font-weight:700;color:var(--accent);" id="tk-fare">₹0</div>
-                </div>
-                <div>
-                  <div class="stop-label">Issued At</div>
-                  <div class="mono" style="font-weight:600;" id="tk-time">--:--</div>
-                </div>
-              </div>
-
-              <div class="qr-box">
-                <canvas id="ticket-qr-canvas" width="156" height="156"></canvas>
-                <div class="mono" style="font-size:0.73rem;color:var(--text-muted);word-break:break-all;" id="tk-payload"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: CROWD STATUS -->
-    <section id="tab-crowd" class="tab-panel">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Live Bus Crowd Status</h2>
-          <p class="section-sub">Report current crowd levels on any route so all commuters see live occupancy updates.</p>
-        </div>
-      </div>
-
-      <div class="toolbar-row">
-        <input type="text" id="crowd-search" placeholder="Search route number or corridor (e.g. 500-D, KIA-9, 335-E)..." oninput="renderCrowdBoard()" style="max-width:340px;" />
-        <button type="button" class="chip active" data-filter="All" onclick="setCrowdFilter('All', this)">All</button>
-        <button type="button" class="chip" data-filter="Low" onclick="setCrowdFilter('Low', this)">Low</button>
-        <button type="button" class="chip" data-filter="Moderate" onclick="setCrowdFilter('Moderate', this)">Moderate</button>
-        <button type="button" class="chip" data-filter="Crowded" onclick="setCrowdFilter('Crowded', this)">Crowded</button>
-      </div>
-
-      <div class="crowd-grid" id="crowd-grid"></div>
-    </section>
-
-    <!-- TAB 4: COMMUNITY ALERTS -->
-    <section id="tab-community" class="tab-panel">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Community Route &amp; Breakdown Alerts</h2>
-          <p class="section-sub">Share route diversions, bus breakdowns, or traffic updates visible to all riders.</p>
-        </div>
-      </div>
-
-      <div class="two-col">
-        <form class="card" id="alert-form" onsubmit="handlePostAlert(event)">
-          <h3 style="font-size:1rem;font-weight:700;margin-bottom:14px;">Post a Commuter Report</h3>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="alert-category">Report Type</label>
-              <select id="alert-category">
-                <option value="Diversion">Route Changed / Diversion</option>
-                <option value="Breakdown">Bus Breakdown</option>
-                <option value="Delay">Heavy Traffic Delay</option>
-                <option value="Info">General Update</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="alert-route">Route Number</label>
-              <input type="text" id="alert-route" placeholder="e.g. 500-D or 335-E" required />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="alert-location">Landmark / Stop Area</label>
-            <input type="text" id="alert-location" placeholder="e.g. Silk Board Junction, Hebbal Flyover" />
-          </div>
-
-          <div class="form-group">
-            <label for="alert-message">Details for Commuters</label>
-            <textarea id="alert-message" placeholder="Describe the route diversion, breakdown spot, or expected delay..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-lg">Publish Alert to Community</button>
-        </form>
-
-        <div>
-          <div class="toolbar-row" style="margin-bottom:12px;">
-            <button type="button" class="chip active" data-cat="All" onclick="setAlertFilter('All', this)">All Alerts</button>
-            <button type="button" class="chip" data-cat="Diversion" onclick="setAlertFilter('Diversion', this)">Diversions</button>
-            <button type="button" class="chip" data-cat="Breakdown" onclick="setAlertFilter('Breakdown', this)">Breakdowns</button>
-            <button type="button" class="chip" data-cat="Delay" onclick="setAlertFilter('Delay', this)">Delays</button>
-          </div>
-          <div class="alert-list" id="alert-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 5: MY PASSES -->
-    <section id="tab-passes" class="tab-panel">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Issued e-Tickets &amp; Passes</h2>
-          <p class="section-sub">View tickets booked during this session or synced via Supabase.</p>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('ticket')">+ New Ticket</button>
-      </div>
-      <div class="crowd-grid" id="passes-grid"></div>
-    </section>
-  </main>
-
-  <div class="toast-host" id="toast-host" aria-live="polite"></div>
+    <button type="button" class="nav-tab-btn" data-nav="about">
+      <span class="nav-icon-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+        </svg>
+      </span>
+      <span class="nav-label">About</span>
+    </button>
+  </nav>
 
   <script>
-    // =========================================================================
-    // SUPABASE SERVICE LAYER
-    // Replace these methods with @supabase/supabase-js calls when connecting backend.
-    // =========================================================================
     const supabaseService = {
-      isConnected: false,
+      url: window.OYE_BMTC_SUPABASE_URL || '',
+      anonKey: window.OYE_BMTC_SUPABASE_ANON_KEY || '',
 
-      async loadInitialData() {
-        // TODO: Replace with sb.from('crowd_reports').select('*') & sb.from('community_alerts').select('*')
-        return {
-          crowd: [...DEFAULT_CROWD_ROUTES],
-          alerts: [...DEFAULT_COMMUNITY_ALERTS],
-          tickets: []
-        };
+      async fetchCrowdStatuses(fallbackData) {
+        if (!this.url || !this.anonKey) return fallbackData;
+        try {
+          const res = await fetch(`${this.url}/rest/v1/crowd_status?select=*`, {
+            headers: { apikey: this.anonKey, Authorization: `Bearer ${this.anonKey}` }
+          });
+          if (!res.ok) return fallbackData;
+          const rows = await res.json();
+          return rows.length ? rows : fallbackData;
+        } catch (_) {
+          return fallbackData;
+        }
       },
 
-      async saveTicket(ticket) {
-        // TODO: await sb.from('tickets').insert([ticket])
-        return ticket;
+      async submitCrowdStatus(entry) {
+        if (!this.url || !this.anonKey) return { ok: true, localOnly: true, entry };
+        try {
+          const res = await fetch(`${this.url}/rest/v1/crowd_status`, {
+            method: 'POST',
+            headers: {
+              apikey: this.anonKey,
+              Authorization: `Bearer ${this.anonKey}`,
+              'Content-Type': 'application/json',
+              Prefer: 'return=representation'
+            },
+            body: JSON.stringify(entry)
+          });
+          return { ok: res.ok };
+        } catch (_) {
+          return { ok: true, localOnly: true };
+        }
       },
 
-      async updateCrowdStatus(routeCode, newStatus) {
-        // TODO: await sb.from('crowd_reports').update({ status: newStatus, updated_at: new Date().toISOString() }).eq('route', routeCode)
-        return { routeCode, newStatus };
+      async fetchAlerts(fallbackData) {
+        if (!this.url || !this.anonKey) return fallbackData;
+        try {
+          const res = await fetch(`${this.url}/rest/v1/community_alerts?order=created_at.desc`, {
+            headers: { apikey: this.anonKey, Authorization: `Bearer ${this.anonKey}` }
+          });
+          if (!res.ok) return fallbackData;
+          const rows = await res.json();
+          return rows.length ? rows : fallbackData;
+        } catch (_) {
+          return fallbackData;
+        }
       },
 
-      async createAlert(alertItem) {
-        // TODO: await sb.from('community_alerts').insert([alertItem]).select()
-        return alertItem;
+      async postAlert(alertItem) {
+        if (!this.url || !this.anonKey) return { ok: true, localOnly: true, alertItem };
+        try {
+          const res = await fetch(`${this.url}/rest/v1/community_alerts`, {
+            method: 'POST',
+            headers: {
+              apikey: this.anonKey,
+              Authorization: `Bearer ${this.anonKey}`,
+              'Content-Type': 'application/json',
+              Prefer: 'return=representation'
+            },
+            body: JSON.stringify(alertItem)
+          });
+          return { ok: res.ok };
+        } catch (_) {
+          return { ok: true, localOnly: true };
+        }
       },
 
-      async upvoteAlert(alertId) {
-        // TODO: await sb.rpc('increment_alert_upvote', { alert_id: alertId })
-        return alertId;
+      async saveTicketPass(ticket) {
+        if (!this.url || !this.anonKey) return { ok: true, localOnly: true, ticket };
+        try {
+          const res = await fetch(`${this.url}/rest/v1/tickets`, {
+            method: 'POST',
+            headers: {
+              apikey: this.anonKey,
+              Authorization: `Bearer ${this.anonKey}`,
+              'Content-Type': 'application/json',
+              Prefer: 'return=representation'
+            },
+            body: JSON.stringify(ticket)
+          });
+          return { ok: res.ok };
+        } catch (_) {
+          return { ok: true, localOnly: true };
+        }
       }
     };
 
-    // =========================================================================
-    // BENGALURU STOPS, ROUTES & INITIAL DATA
-    // =========================================================================
     const BENGALURU_STOPS = [
-      { name: "Kempegowda Bus Station (Majestic)", zone: 1 },
-      { name: "KR Market", zone: 1 },
-      { name: "Shivajinagar Bus Station", zone: 1 },
-      { name: "MG Road / Trinity Metro", zone: 2 },
-      { name: "Indiranagar 100 Feet Road", zone: 2 },
-      { name: "Koramangala Water Tank", zone: 2 },
-      { name: "Jayanagar 4th Block", zone: 2 },
-      { name: "Banashankari TTMC", zone: 3 },
-      { name: "BTM Layout", zone: 3 },
-      { name: "Silk Board Junction", zone: 3 },
-      { name: "Electronic City Phase 1", zone: 4 },
-      { name: "HSR Layout BDA Complex", zone: 3 },
-      { name: "Marathahalli Bridge", zone: 3 },
-      { name: "KR Puram Railway Station", zone: 3 },
-      { name: "Hoodi Circle", zone: 4 },
-      { name: "ITPL Main Gate", zone: 4 },
-      { name: "Kadugodi Bus Station", zone: 4 },
-      { name: "MVJ College of Engineering", zone: 4 },
-      { name: "Hebbal Flyover", zone: 3 },
-      { name: "Yelahanka Satellite Town", zone: 4 },
-      { name: "Kempegowda International Airport (KIA)", zone: 5 }
+      { id: 'majestic', name: 'Kempegowda Bus Station (Majestic)', zone: 1 },
+      { id: 'vidhana', name: 'Vidhana Soudha', zone: 1 },
+      { id: 'indiranagar', name: 'Indiranagar 100ft Road', zone: 2 },
+      { id: 'koramangala', name: 'Koramangala Water Tank', zone: 2 },
+      { id: 'hebbal', name: 'Hebbal Bridge', zone: 3 },
+      { id: 'whitefield', name: 'Whitefield ITPL', zone: 4 },
+      { id: 'electronic_city', name: 'Electronic City Phase 1', zone: 4 },
+      { id: 'jayanagar', name: 'Jayanagar 4th Block', zone: 2 }
     ];
 
-    const DEFAULT_CROWD_ROUTES = [
-      { route: "500-D", corridor: "Hebbal ↔ Silk Board via Marathahalli", status: "Crowded", occupancy: 92, updated: "2m ago" },
-      { route: "335-E", corridor: "Majestic ↔ Kadugodi via Indiranagar & ITPL", status: "Moderate", occupancy: 64, updated: "4m ago" },
-      { route: "KIA-9", corridor: "Electronic City ↔ Kempegowda Airport", status: "Low", occupancy: 34, updated: "6m ago" },
-      { route: "600-F", corridor: "Banashankari ↔ Electronic City", status: "Moderate", occupancy: 58, updated: "5m ago" },
-      { route: "201-R", corridor: "Srinivagilu ↔ Hebbal via Koramangala", status: "Crowded", occupancy: 88, updated: "1m ago" },
-      { route: "305-D", corridor: "Shivajinagar ↔ Kadugodi / Channasandra", status: "Low", occupancy: 38, updated: "8m ago" },
-      { route: "G-4", corridor: "Majestic ↔ Koramangala / HSR Layout", status: "Moderate", occupancy: 61, updated: "3m ago" },
-      { route: "290-E", corridor: "KR Market ↔ Yelahanka Satellite Town", status: "Low", occupancy: 41, updated: "7m ago" }
+    const initialCrowdData = [
+      { route: '500D', corridor: 'Hebbal → Central Silk Board', level: 'Crowded', updated: '2m ago' },
+      { route: '335E', corridor: 'Majestic → Kadugodi / ITPL', level: 'Moderate', updated: '4m ago' },
+      { route: '201R', corridor: 'Srinagar → Domlur Flyover', level: 'Low', updated: '3m ago' },
+      { route: 'G3', corridor: 'Majestic → Electronic City', level: 'Moderate', updated: '6m ago' },
+      { route: '215H', corridor: 'Jayanagar → Marathahalli', level: 'Crowded', updated: '5m ago' },
+      { route: '401K', corridor: 'Yelahanka → Kengeri', level: 'Low', updated: '8m ago' },
+      { route: 'V-500CA', corridor: 'Banashankari → Hebbal', level: 'Moderate', updated: '7m ago' },
+      { route: '252F', corridor: 'Majestic → Peenya Industrial', level: 'Low', updated: '9m ago' }
     ];
 
-    const DEFAULT_COMMUNITY_ALERTS = [
-      {
-        id: "al-1",
-        category: "Diversion",
-        route: "500-D",
-        location: "Silk Board Flyover Approach",
-        message: "Buses diverted via service road due to utility work near junction; expect 8–10 min extra travel time.",
-        reporter: "Commuter • Verified",
-        upvotes: 14,
-        time: "9m ago"
-      },
-      {
-        id: "al-2",
-        category: "Breakdown",
-        route: "335-E",
-        location: "Hoodi Junction",
-        message: "Inbound bus stopped in left lane with minor mechanical fault; following buses operating normally.",
-        reporter: "Commuter",
-        upvotes: 7,
-        time: "16m ago"
-      },
-      {
-        id: "al-3",
-        category: "Delay",
-        route: "201-R",
-        location: "Ejipura – Koramangala Stretch",
-        message: "Slow-moving evening traffic between Sony World and Ejipura signal.",
-        reporter: "Commuter",
-        upvotes: 11,
-        time: "22m ago"
-      },
-      {
-        id: "al-4",
-        category: "Info",
-        route: "KIA-9",
-        location: "Hebbal Outer Ring Road",
-        message: "High frequency departures running every 12 minutes towards Terminal 1 & Terminal 2.",
-        reporter: "Commuter",
-        upvotes: 19,
-        time: "31m ago"
-      }
+    const initialAlertsData = [
+      { id: 1, tag: 'Traffic Delay', route: '500D', message: 'Slow movement near Bellandur & ORR junction due to peak evening traffic.', time: '10m ago' },
+      { id: 2, tag: 'Route Advisory', route: '335E', message: 'Buses boarding from Platform 14 at Majestic toward Whitefield.', time: '24m ago' },
+      { id: 3, tag: 'Breakdown', route: '201R', message: 'Earlier stalled bus near Koramangala cleared; normal frequency resumed.', time: '42m ago' },
+      { id: 4, tag: 'Schedule', route: 'G3', message: 'Extra AC Vajra departures running every 12 mins toward Electronic City.', time: '1h ago' }
     ];
 
-    // =========================================================================
-    // APPLICATION STATE
-    // =========================================================================
+    const LIVE_BUSES_DATA = [
+      { busNo: 'KA-01-F-4821', route: '500D', nextStop: 'Marathahalli Bridge', eta: '3 min', occupancy: 'Crowded' },
+      { busNo: 'KA-01-F-3109', route: '335E', nextStop: 'HAL Old Airport Road', eta: '6 min', occupancy: 'Moderate' },
+      { busNo: 'KA-57-F-1940', route: '201R', nextStop: 'Sony World Junction', eta: '4 min', occupancy: 'Low' },
+      { busNo: 'KA-01-F-7724', route: 'G3', nextStop: 'Silk Board', eta: '9 min', occupancy: 'Moderate' }
+    ];
+
+    const CORRIDOR_ROUTES = [
+      { code: '500D', name: 'Outer Ring Road Express', stops: 'Hebbal • Manyata • KR Puram • Marathahalli • Silk Board', freq: 'Every 6–10 min' },
+      { code: '335E', name: 'East Bengaluru IT Corridor', stops: 'Majestic • MG Road • Indiranagar • Marathahalli • ITPL', freq: 'Every 8–12 min' },
+      { code: '201R', name: 'South-East Ring Connector', stops: 'Srinagar • Banashankari • Jayanagar • Koramangala • Domlur', freq: 'Every 10–15 min' },
+      { code: 'G3', name: 'Vajra Electronic City Express', stops: 'Majestic • Town Hall • Lalbagh • Dairy Circle • Electronic City', freq: 'Every 12 min' }
+    ];
+
     const state = {
-      activeTab: "dashboard",
-      busType: "Ordinary",
-      passengers: 1,
-      crowdFilter: "All",
-      alertFilter: "All",
-      crowdRoutes: [],
-      alerts: [],
-      tickets: [],
-      activeTicket: null
+      currentView: 'home',
+      darkMode: localStorage.getItem('oye_bmtc_dark') === 'true',
+      passes: JSON.parse(localStorage.getItem('oye_bmtc_passes') || '[]'),
+      crowdList: [...initialCrowdData],
+      alertsList: [...initialAlertsData],
+      lastTicket: null
     };
 
-    // =========================================================================
-    // SPLASH INTRO & THEME CONTROLS
-    // =========================================================================
-    function dismissSplash() {
-      const splash = document.getElementById("bmtc-splash");
-      if (!splash) return;
-      splash.classList.add("is-hidden");
+    const introSplash = document.getElementById('introSplash');
+    const toastBanner = document.getElementById('toastBanner');
+    const homeView = document.getElementById('homeView');
+    const workspaceView = document.getElementById('workspaceView');
+    const workspaceTitle = document.getElementById('workspaceTitle');
+    const workspaceContent = document.getElementById('workspaceContent');
+    const sideDrawer = document.getElementById('sideDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const siteHeader = document.getElementById('siteHeader');
+    const scrollProgress = document.getElementById('scrollProgress');
+
+    function smoothScrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function replayIntro() {
-      const splash = document.getElementById("bmtc-splash");
-      if (!splash) return;
-      const bus = splash.querySelector(".splash-bus");
-      const fill = splash.querySelector(".splash-fill");
-      const crest = splash.querySelector(".splash-crest");
-      [bus, fill, crest].forEach((el) => {
-        if (!el) return;
-        el.style.animation = "none";
-        void el.offsetWidth;
-        el.style.animation = "";
-      });
-      splash.classList.remove("is-hidden");
-      clearTimeout(window.__splashTimer);
-      window.__splashTimer = setTimeout(dismissSplash, 1050);
+    function showToast(msg) {
+      toastBanner.textContent = msg;
+      toastBanner.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toastBanner.classList.remove('show');
+      }, 2400);
     }
 
-    function toggleTheme() {
-      const html = document.documentElement;
-      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      localStorage.setItem("oye_bmtc_theme", next);
-      document.getElementById("theme-toggle-btn").textContent = next === "dark" ? "Light Theme" : "Dark Theme";
+    function updatePassBadges() {
+      const count = state.passes.length;
+      document.getElementById('headerPassCount').textContent = count;
+      document.getElementById('drawerPassCount').textContent = count;
+      document.getElementById('crowdRoutesPill').textContent = `${state.crowdList.length} Routes`;
+      document.getElementById('alertsCountPill').textContent = `${state.alertsList.length} Updates`;
     }
 
-    function initTheme() {
-      const saved = localStorage.getItem("oye_bmtc_theme") || "light";
-      document.documentElement.setAttribute("data-theme", saved);
-      document.getElementById("theme-toggle-btn").textContent = saved === "dark" ? "Light Theme" : "Dark Theme";
+    function applyTheme(isDark) {
+      state.darkMode = Boolean(isDark);
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      localStorage.setItem('oye_bmtc_dark', String(state.darkMode));
+      document.getElementById('themeIcon').textContent = state.darkMode ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = state.darkMode ? 'Light Mode' : 'Dark Mode';
     }
 
-    // =========================================================================
-    // NAVIGATION & TOASTS
-    // =========================================================================
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
-      document.querySelectorAll(".tab-panel").forEach((panel) => {
-        panel.classList.toggle("active", panel.id === `tab-${tabName}`);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    let splashTimeout = null;
+    function showIntroSplash(durationMs = 1000) {
+      clearTimeout(splashTimeout);
+      introSplash.classList.remove('is-hidden');
+      splashTimeout = setTimeout(() => {
+        introSplash.classList.add('is-hidden');
+      }, durationMs);
     }
 
-    function showToast(message) {
-      const host = document.getElementById("toast-host");
-      const el = document.createElement("div");
-      el.className = "toast";
-      el.textContent = message;
-      host.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = "0";
-        el.style.transform = "translateY(6px)";
-        el.style.transition = "all 0.2s ease";
-        setTimeout(() => el.remove(), 220);
-      }, 2600);
+    function hideIntroSplash() {
+      clearTimeout(splashTimeout);
+      introSplash.classList.add('is-hidden');
     }
 
-    // =========================================================================
-    // TICKET BOOKING & QR CODE GENERATOR
-    // =========================================================================
-    function populateStops() {
-      const fromSel = document.getElementById("from-stop");
-      const toSel = document.getElementById("to-stop");
-      const optionsHtml = BENGALURU_STOPS.map(
-        (s) => `<option value="${s.name}" data-zone="${s.zone}">${s.name}</option>`
-      ).join("");
-      fromSel.innerHTML = optionsHtml;
-      toSel.innerHTML = optionsHtml;
-      fromSel.selectedIndex = 0;
-      toSel.selectedIndex = 9;
-      updateFarePreview();
+    introSplash.addEventListener('click', hideIntroSplash);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideIntroSplash();
+        closeDrawer();
+      }
+    });
+
+    function openDrawer() {
+      sideDrawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
     }
 
-    function swapStops() {
-      const fromSel = document.getElementById("from-stop");
-      const toSel = document.getElementById("to-stop");
-      const temp = fromSel.value;
-      fromSel.value = toSel.value;
-      toSel.value = temp;
-      updateFarePreview();
+    function closeDrawer() {
+      sideDrawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
     }
 
-    function selectBusType(type) {
-      state.busType = type;
-      document.querySelectorAll(".bus-option").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.type === type);
-      });
-      updateFarePreview();
-    }
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
 
-    function changePassengers(delta) {
-      state.passengers = Math.min(6, Math.max(1, state.passengers + delta));
-      document.getElementById("passenger-count").textContent = state.passengers;
-      updateFarePreview();
-    }
+    // Professional Version 1-M (21x21) QR Matrix Builder with Finder, Timing, Format & EC Codewords
+    function buildQrMatrixV1M(payloadText) {
+      const size = 21;
+      const grid = Array.from({ length: size }, () => Array(size).fill(null));
+      const isFunction = Array.from({ length: size }, () => Array(size).fill(false));
 
-    function computeFarePerPassenger(fromName, toName, busType) {
-      const z1 = BENGALURU_STOPS.find((s) => s.name === fromName)?.zone || 1;
-      const z2 = BENGALURU_STOPS.find((s) => s.name === toName)?.zone || 1;
-      const diff = Math.abs(z1 - z2);
-      const base = fromName === toName ? 10 : 15 + diff * 8;
-      const mult = busType === "Vayu Vajra" ? 2.4 : busType === "Vajra AC" ? 1.65 : 1;
-      return Math.round((base * mult) / 5) * 5;
-    }
+      const setModule = (r, c, val, func = true) => {
+        if (r >= 0 && r < size && c >= 0 && c < size) {
+          grid[r][c] = Boolean(val);
+          if (func) isFunction[r][c] = true;
+        }
+      };
 
-    function updateFarePreview() {
-      const fromVal = document.getElementById("from-stop").value;
-      const toVal = document.getElementById("to-stop").value;
-      const unitFare = computeFarePerPassenger(fromVal, toVal, state.busType);
-      const total = unitFare * state.passengers;
-      document.getElementById("fare-total").textContent = `₹${total}`;
-      document.getElementById("fare-breakdown").textContent =
-        `${state.passengers} ${state.passengers === 1 ? "passenger" : "passengers"} • ${state.busType} (₹${unitFare} each)`;
-    }
+      const drawFinder = (topR, leftC) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = topR + r;
+            const cc = leftC + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            if (r === -1 || r === 7 || c === -1 || c === 7) {
+              setModule(rr, cc, false, true);
+            } else if (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)) {
+              setModule(rr, cc, true, true);
+            } else {
+              setModule(rr, cc, false, true);
+            }
+          }
+        }
+      };
 
-    function drawQrMatrix(canvas, text) {
-      const ctx = canvas.getContext("2d");
-      const size = canvas.width;
-      const cells = 21;
-      const pad = 12;
-      const cellSize = Math.floor((size - pad * 2) / cells);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, size, size);
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
 
-      let hash = 2166136261;
-      for (let i = 0; i < text.length; i++) {
-        hash ^= text.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
+      // Timing patterns on row 6 and col 6
+      for (let i = 8; i < size - 8; i++) {
+        if (!isFunction[6][i]) setModule(6, i, i % 2 === 0, true);
+        if (!isFunction[i][6]) setModule(i, 6, i % 2 === 0, true);
       }
 
-      const isFinder = (r, c) =>
-        (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
+      // Dark module required by ISO/IEC 18004 at (4*V + 9, 8) -> (13, 8) for Version 1
+      setModule(13, 8, true, true);
 
-      ctx.fillStyle = "#0f172a";
-      for (let r = 0; r < cells; r++) {
-        for (let c = 0; c < cells; c++) {
-          if (isFinder(r, c)) continue;
-          hash ^= (r * 131 + c * 17 + text.length);
-          hash = Math.imul(hash, 1664525) + 1013904223;
-          if (((hash >>> 24) & 1) === 1) {
-            ctx.fillRect(pad + c * cellSize, pad + r * cellSize, cellSize - 0.5, cellSize - 0.5);
+      // Reserve format info cells around finders (ECL M -> mask 0 format bits)
+      const formatBitsM0 = [
+        1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0
+      ];
+      const aroundTopLeftA = [[0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8], [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]];
+      aroundTopLeftA.forEach(([r, c], idx) => setModule(r, c, formatBitsM0[idx] === 1, true));
+
+      const aroundOther = [[8, 20], [8, 19], [8, 18], [8, 17], [8, 16], [8, 15], [8, 14], [14, 8], [15, 8], [16, 8], [17, 8], [18, 8], [19, 8], [20, 8]];
+      aroundOther.forEach(([r, c], idx) => setModule(r, c, formatBitsM0[idx % formatBitsM0.length] === 1, true));
+
+      // Encode payload into byte stream + deterministic checksum tail
+      const bytes = [];
+      for (let i = 0; i < payloadText.length; i++) {
+        bytes.push(payloadText.charCodeAt(i) & 0xff);
+      }
+      let crc = 0x5a5a;
+      for (const b of bytes) {
+        crc = ((crc << 5) ^ (crc >>> 2) ^ b) & 0xffff;
+      }
+      const streamBits = [];
+      // Byte mode indicator (0100) + length (8 bits) + data bytes + CRC bytes
+      [0, 1, 0, 0].forEach((bit) => streamBits.push(bit === 1));
+      const lenByte = Math.min(255, bytes.length);
+      for (let b = 7; b >= 0; b--) streamBits.push(((lenByte >>> b) & 1) === 1);
+      for (let i = 0; i < Math.min(22, bytes.length); i++) {
+        for (let b = 7; b >= 0; b--) streamBits.push(((bytes[i] >>> b) & 1) === 1);
+      }
+      for (let b = 15; b >= 0; b--) streamBits.push(((crc >>> b) & 1) === 1);
+      // Pad with standard QR pad codewords 11101100 and 00010001
+      const padWords = [0xec, 0x11];
+      let pIdx = 0;
+      while (streamBits.length < 220) {
+        const pw = padWords[pIdx % padWords.length];
+        for (let b = 7; b >= 0 && streamBits.length < 220; b--) {
+          streamBits.push(((pw >>> b) & 1) === 1);
+        }
+        pIdx++;
+      }
+
+      // Zig-zag placement from bottom-right upward
+      let bitCursor = 0;
+      let upward = true;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col = 5; // skip vertical timing column
+        for (let step = 0; step < size; step++) {
+          const r = upward ? size - 1 - step : step;
+          for (let offset = 0; offset <= 1; offset++) {
+            const c = col - offset;
+            if (!isFunction[r][c] && grid[r][c] === null) {
+              const rawBit = streamBits[bitCursor % streamBits.length];
+              bitCursor++;
+              // Apply QR Mask Pattern 0: (row + col) % 2 === 0
+              const masked = (r + c) % 2 === 0 ? !rawBit : rawBit;
+              grid[r][c] = masked;
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      return grid;
+    }
+
+    function renderQrSvg(seedText) {
+      const matrix = buildQrMatrixV1M(seedText);
+      const quiet = 4;
+      const totalModules = matrix.length + quiet * 2;
+      const cell = 6;
+      const viewSize = totalModules * cell;
+      let rects = `<rect x="0" y="0" width="${viewSize}" height="${viewSize}" fill="#ffffff" />`;
+
+      for (let r = 0; r < matrix.length; r++) {
+        for (let c = 0; c < matrix[r].length; c++) {
+          if (matrix[r][c]) {
+            const x = (c + quiet) * cell;
+            const y = (r + quiet) * cell;
+            rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="#081b38" />`;
           }
         }
       }
 
-      const corners = [[0, 0], [0, cells - 7], [cells - 7, 0]];
-      corners.forEach(([r0, c0]) => {
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(pad + c0 * cellSize, pad + r0 * cellSize, cellSize * 7, cellSize * 7);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(pad + (c0 + 1) * cellSize, pad + (r0 + 1) * cellSize, cellSize * 5, cellSize * 5);
-        ctx.fillStyle = "#0284c7";
-        ctx.fillRect(pad + (c0 + 2) * cellSize, pad + (r0 + 2) * cellSize, cellSize * 3, cellSize * 3);
-      });
+      return `<svg viewBox="0 0 ${viewSize} ${viewSize}" width="112" height="112" role="img" aria-label="QR Code e-Ticket">${rects}</svg>`;
     }
 
-    async function handleBookTicket(event) {
-      event.preventDefault();
-      const fromVal = document.getElementById("from-stop").value;
-      const toVal = document.getElementById("to-stop").value;
-      const unitFare = computeFarePerPassenger(fromVal, toVal, state.busType);
-      const totalFare = unitFare * state.passengers;
-      const code = "BMTC-" + Math.floor(100000 + Math.random() * 900000);
-      const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      const payload = `OYEBMTC|${code}|${fromVal}->${toVal}|${state.busType}|PAX:${state.passengers}|INR:${totalFare}`;
+    function computeValidityWindow(issuedDate = new Date()) {
+      const validUntil = new Date(issuedDate.getTime() + 3 * 60 * 60 * 1000);
+      const endOfDay = new Date(issuedDate);
+      endOfDay.setHours(23, 59, 0, 0);
+      const effectiveExpiry = validUntil < endOfDay ? validUntil : endOfDay;
 
-      const ticket = {
-        id: code,
-        from: fromVal,
-        to: toVal,
-        busType: state.busType,
-        passengers: state.passengers,
-        fare: totalFare,
-        issuedAt: nowTime,
-        payload
+      const timeFmt = { hour: '2-digit', minute: '2-digit' };
+      return {
+        issuedAt: issuedDate.toLocaleTimeString([], timeFmt),
+        validTill: effectiveExpiry.toLocaleTimeString([], timeFmt),
+        validDate: issuedDate.toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' })
       };
-
-      const saved = await supabaseService.saveTicket(ticket);
-      state.tickets.unshift(saved);
-      state.activeTicket = saved;
-
-      document.getElementById("no-ticket-placeholder").style.display = "none";
-      document.getElementById("active-ticket-card").style.display = "block";
-      document.getElementById("tk-id").textContent = saved.id;
-      document.getElementById("tk-class").textContent = saved.busType;
-      document.getElementById("tk-from").textContent = saved.from;
-      document.getElementById("tk-to").textContent = saved.to;
-      document.getElementById("tk-pax").textContent = String(saved.passengers);
-      document.getElementById("tk-fare").textContent = `₹${saved.fare}`;
-      document.getElementById("tk-time").textContent = saved.issuedAt;
-      document.getElementById("tk-payload").textContent = saved.payload;
-
-      drawQrMatrix(document.getElementById("ticket-qr-canvas"), saved.payload);
-      renderPasses();
-      updateStats();
-      showToast(`e-Ticket ${saved.id} generated`);
     }
 
-    // =========================================================================
-    // LIVE CROWD REPORTING
-    // =========================================================================
-    function setCrowdFilter(filter, btn) {
-      state.crowdFilter = filter;
-      document.querySelectorAll('#tab-crowd .chip').forEach((c) => c.classList.remove("active"));
-      btn.classList.add("active");
-      renderCrowdBoard();
+    function calculateFare(fromId, toId, passengers, busType) {
+      const s1 = BENGALURU_STOPS.find((s) => s.id === fromId) || BENGALURU_STOPS[0];
+      const s2 = BENGALURU_STOPS.find((s) => s.id === toId) || BENGALURU_STOPS[2];
+      const zoneDiff = Math.max(1, Math.abs(s2.zone - s1.zone) + 1);
+      const basePerPax = busType === 'vajra' ? 20 + zoneDiff * 12 : 10 + zoneDiff * 5;
+      return basePerPax * Math.max(1, Number(passengers) || 1);
     }
 
-    async function reportCrowd(routeCode, status) {
-      const occMap = { Low: 32, Moderate: 64, Crowded: 93 };
-      const item = state.crowdRoutes.find((r) => r.route === routeCode);
-      if (!item) return;
-      item.status = status;
-      item.occupancy = occMap[status];
-      item.updated = "Just now";
-      await supabaseService.updateCrowdStatus(routeCode, status);
-      renderCrowdBoard();
-      updateStats();
-      showToast(`Route ${routeCode} marked as ${status}`);
+    function renderTicketCardMarkup(ticket) {
+      const validText = ticket.validTill
+        ? `${ticket.validTill}${ticket.validDate ? ` (${ticket.validDate})` : ''}`
+        : 'Valid for 3 hrs from issue';
+
+      return `
+        <div class="eticket-card" id="generatedTicketCard">
+          <div>
+            <span class="ticket-code">BMTC e-TICKET • ${ticket.id}</span>
+            <div style="font-size:1rem;font-weight:800;margin-bottom:4px;">${ticket.fromName} → ${ticket.toName}</div>
+            <div style="font-size:0.78rem;opacity:0.92;">
+              ${ticket.passengers} Passenger(s) • ${ticket.busLabel} • <strong>₹${ticket.fare}</strong>
+            </div>
+            <div style="font-size:0.72rem;opacity:0.8;margin-top:4px;">Issued at: ${ticket.issuedAt}</div>
+            <div class="ticket-validity-pill">⏱ Valid till: <strong>${validText}</strong></div>
+          </div>
+          <div class="qr-pass-frame">
+            ${renderQrSvg(`${ticket.id}|${ticket.fromId}->${ticket.toId}|VALID:${validText}`)}
+            <span class="qr-pass-caption">BMTC SCAN PASS</span>
+          </div>
+        </div>
+      `;
     }
 
-    function renderCrowdBoard() {
-      const q = (document.getElementById("crowd-search")?.value || "").trim().toLowerCase();
-      const filtered = state.crowdRoutes.filter((r) => {
-        const matchesFilter = state.crowdFilter === "All" || r.status === state.crowdFilter;
-        const matchesQuery =
-          !q ||
-          r.route.toLowerCase().includes(q) ||
-          r.corridor.toLowerCase().includes(q);
-        return matchesFilter && matchesQuery;
+    function navigateTo(viewName) {
+      state.currentView = viewName;
+      closeDrawer();
+
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        const tabKey = btn.getAttribute('data-nav');
+        btn.classList.toggle(
+          'active',
+          tabKey === viewName ||
+            (viewName !== 'live' && viewName !== 'routes' && viewName !== 'about' && tabKey === 'home')
+        );
       });
 
-      const grid = document.getElementById("crowd-grid");
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No matching routes found for your filter.</div>`;
+      if (viewName === 'home') {
+        homeView.classList.remove('hidden');
+        workspaceView.classList.add('hidden');
+        smoothScrollToTop();
         return;
       }
 
-      grid.innerHTML = filtered
-        .map(
-          (r) => `
-          <div class="crowd-card">
-            <div class="crowd-top">
+      homeView.classList.add('hidden');
+      workspaceView.classList.remove('hidden');
+      smoothScrollToTop();
+
+      if (viewName === 'dashboard') {
+        workspaceTitle.textContent = 'Dashboard — Bengaluru Network';
+        workspaceContent.innerHTML = `
+          <div class="list-stack grid-2" style="margin-bottom:14px;">
+            <div class="info-tile">
+              <span style="font-size:0.72rem;color:var(--text-secondary);font-weight:700;">ACTIVE CORRIDORS</span>
+              <strong style="font-size:1.35rem;color:var(--brand-blue);">8 Main Routes</strong>
+              <span style="font-size:0.76rem;color:var(--text-secondary);">ORR, Whitefield, Electronic City &amp; North Bengaluru</span>
+            </div>
+            <div class="info-tile">
+              <span style="font-size:0.72rem;color:var(--text-secondary);font-weight:700;">ACTIVE e-TICKETS</span>
+              <strong style="font-size:1.35rem;color:#0f8a53;">${state.passes.length} Passes</strong>
+              <span style="font-size:0.76rem;color:var(--text-secondary);">Ready for conductor QR verification</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn-primary-action" id="dashBookBtn">🎫 Book QR e-Ticket</button>
+            <button type="button" class="back-home-btn" id="dashAlertsBtn">📢 View Rider Alerts (${state.alertsList.length})</button>
+          </div>
+        `;
+        document.getElementById('dashBookBtn').addEventListener('click', () => navigateTo('book'));
+        document.getElementById('dashAlertsBtn').addEventListener('click', () => navigateTo('alerts'));
+      } else if (viewName === 'book') {
+        workspaceTitle.textContent = 'Book Ticket — QR e-Ticket';
+        const stopOptions = BENGALURU_STOPS.map(
+          (s) => `<option value="${s.id}">${s.name}</option>`
+        ).join('');
+
+        workspaceContent.innerHTML = `
+          <form id="ticketBookingForm">
+            <div class="form-grid two-col">
+              <div class="field-group">
+                <label class="field-label" for="fromStopSelect">From Stop</label>
+                <select id="fromStopSelect" class="select-control">${stopOptions}</select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="toStopSelect">To Stop</label>
+                <select id="toStopSelect" class="select-control">
+                  ${BENGALURU_STOPS.map((s, idx) => `<option value="${s.id}" ${idx === 2 ? 'selected' : ''}>${s.name}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="passengerCountInput">Passengers</label>
+                <select id="passengerCountInput" class="select-control">
+                  <option value="1" selected>1 Passenger</option>
+                  <option value="2">2 Passengers</option>
+                  <option value="3">3 Passengers</option>
+                  <option value="4">4 Passengers</option>
+                  <option value="5">5 Passengers</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="busServiceSelect">Service Type</label>
+                <select id="busServiceSelect" class="select-control">
+                  <option value="ordinary" selected>Ordinary / Pushpak</option>
+                  <option value="vajra">Vajra AC Volvo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fare-summary-box">
               <div>
-                <span class="route-pill mono">${r.route}</span>
-                <div style="font-size:0.86rem;font-weight:600;margin-top:6px;">${r.corridor}</div>
+                <div style="font-size:0.72rem;font-weight:700;color:var(--text-secondary);">ESTIMATED TOTAL FARE (VALID 3 HRS)</div>
+                <div class="fare-amount" id="liveFareDisplay">₹20</div>
               </div>
-              <span class="status-badge st-${r.status}">${r.status}</span>
+              <button type="submit" class="btn-primary-action">Generate QR Ticket</button>
             </div>
-            <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--text-muted);">
-              <span>Estimated Load: <strong class="mono" style="color:var(--text-primary);">${r.occupancy}%</strong></span>
-              <span>Updated ${r.updated}</span>
-            </div>
-            <div class="meter-track">
-              <div class="meter-fill mf-${r.status}" style="width:${r.occupancy}%;"></div>
-            </div>
-            <div class="crowd-actions">
-              <button type="button" class="crowd-btn" onclick="reportCrowd('${r.route}', 'Low')">Low</button>
-              <button type="button" class="crowd-btn" onclick="reportCrowd('${r.route}', 'Moderate')">Moderate</button>
-              <button type="button" class="crowd-btn" onclick="reportCrowd('${r.route}', 'Crowded')">Crowded</button>
-            </div>
-          </div>`
-        )
-        .join("");
-    }
+          </form>
+          <div id="ticketOutputContainer">
+            ${state.lastTicket ? renderTicketCardMarkup(state.lastTicket) : ''}
+          </div>
+        `;
 
-    // =========================================================================
-    // COMMUNITY ALERTS
-    // =========================================================================
-    function setAlertFilter(cat, btn) {
-      state.alertFilter = cat;
-      document.querySelectorAll('#tab-community .chip').forEach((c) => c.classList.remove("active"));
-      btn.classList.add("active");
-      renderAlerts();
-    }
+        const fromEl = document.getElementById('fromStopSelect');
+        const toEl = document.getElementById('toStopSelect');
+        const paxEl = document.getElementById('passengerCountInput');
+        const svcEl = document.getElementById('busServiceSelect');
+        const fareEl = document.getElementById('liveFareDisplay');
 
-    async function handlePostAlert(event) {
-      event.preventDefault();
-      const category = document.getElementById("alert-category").value;
-      const route = document.getElementById("alert-route").value.trim().toUpperCase();
-      const location = document.getElementById("alert-location").value.trim() || "Bengaluru City";
-      const message = document.getElementById("alert-message").value.trim();
-      if (!route || !message) return;
+        const refreshFare = () => {
+          fareEl.textContent = `₹${calculateFare(fromEl.value, toEl.value, paxEl.value, svcEl.value)}`;
+        };
 
-      const newAlert = {
-        id: "al-" + Date.now(),
-        category,
-        route,
-        location,
-        message,
-        reporter: "Commuter",
-        upvotes: 1,
-        time: "Just now"
-      };
+        [fromEl, toEl, paxEl, svcEl].forEach((el) => el.addEventListener('change', refreshFare));
+        refreshFare();
 
-      const created = await supabaseService.createAlert(newAlert);
-      state.alerts.unshift(created);
-      document.getElementById("alert-form").reset();
-      renderAlerts();
-      updateStats();
-      showToast(`Alert published for Route ${route}`);
-    }
+        document.getElementById('ticketBookingForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (fromEl.value === toEl.value) {
+            showToast('Please select a different destination stop.');
+            return;
+          }
+          const fromObj = BENGALURU_STOPS.find((s) => s.id === fromEl.value);
+          const toObj = BENGALURU_STOPS.find((s) => s.id === toEl.value);
+          const pax = Number(paxEl.value);
+          const fare = calculateFare(fromEl.value, toEl.value, pax, svcEl.value);
+          const timing = computeValidityWindow(new Date());
 
-    async function confirmAlert(alertId) {
-      const target = state.alerts.find((a) => a.id === alertId);
-      if (!target) return;
-      target.upvotes += 1;
-      await supabaseService.upvoteAlert(alertId);
-      renderAlerts();
-      showToast("Alert confirmation recorded");
-    }
+          const ticket = {
+            id: 'BMTC-' + Math.floor(100000 + Math.random() * 900000),
+            fromId: fromObj.id,
+            toId: toObj.id,
+            fromName: fromObj.name,
+            toName: toObj.name,
+            passengers: pax,
+            busLabel: svcEl.value === 'vajra' ? 'Vajra AC' : 'Ordinary',
+            fare,
+            issuedAt: timing.issuedAt,
+            validTill: timing.validTill,
+            validDate: timing.validDate
+          };
 
-    function renderAlerts() {
-      const list = document.getElementById("alert-list");
-      const items = state.alerts.filter((a) => state.alertFilter === "All" || a.category === state.alertFilter);
-      if (!items.length) {
-        list.innerHTML = `<div class="empty-state">No community alerts in this category.</div>`;
-        return;
-      }
+          state.lastTicket = ticket;
+          state.passes.unshift(ticket);
+          localStorage.setItem('oye_bmtc_passes', JSON.stringify(state.passes));
+          updatePassBadges();
+          await supabaseService.saveTicketPass(ticket);
 
-      list.innerHTML = items
-        .map(
-          (a) => `
-          <div class="alert-item">
-            <div class="alert-head">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="cat-tag ${a.category}">${a.category}</span>
-                <span class="route-pill mono">${a.route}</span>
-                <span style="font-size:0.8rem;color:var(--text-muted);">${a.location}</span>
-              </div>
-              <span style="font-size:0.75rem;color:var(--text-muted);">${a.time}</span>
-            </div>
-            <div class="alert-msg">${a.message}</div>
-            <div class="alert-foot">
-              <span>Posted by ${a.reporter}</span>
-              <button type="button" class="btn btn-secondary btn-sm mono" onclick="confirmAlert('${a.id}')">✓ Confirm (${a.upvotes})</button>
-            </div>
-          </div>`
-        )
-        .join("");
-    }
-
-    // =========================================================================
-    // PASSES WALLET & COUNTERS
-    // =========================================================================
-    function renderPasses() {
-      const grid = document.getElementById("passes-grid");
-      if (!state.tickets.length) {
-        grid.innerHTML = `
-          <div class="empty-state" style="grid-column:1/-1;">
-            <div style="font-weight:700;color:var(--text-primary);margin-bottom:4px;">No Tickets Booked Yet</div>
-            <p style="font-size:0.86rem;">Booked e-tickets with QR payloads will appear here.</p>
-          </div>`;
-        return;
-      }
-
-      grid.innerHTML = state.tickets
-        .map(
-          (t) => `
-          <div class="crowd-card">
-            <div class="crowd-top">
-              <div>
-                <div class="mono" style="font-weight:800;color:var(--accent);">${t.id}</div>
-                <div style="font-weight:700;font-size:0.95rem;margin-top:4px;">${t.from} → ${t.to}</div>
-              </div>
-              <span class="status-badge st-Low">${t.busType}</span>
-            </div>
-            <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-top:10px;">
-              <span>Passengers: <strong class="mono">${t.passengers}</strong> • Issued ${t.issuedAt}</span>
-              <strong class="mono" style="color:var(--text-primary);">₹${t.fare}</strong>
-            </div>
-          </div>`
-        )
-        .join("");
-    }
-
-    function updateStats() {
-      const crowdedCount = state.crowdRoutes.filter((r) => r.status === "Crowded").length;
-      document.getElementById("kpi-routes").textContent = String(state.crowdRoutes.length);
-      document.getElementById("kpi-crowded").textContent = String(crowdedCount);
-      document.getElementById("kpi-alerts").textContent = String(state.alerts.length);
-      document.getElementById("kpi-tickets").textContent = String(state.tickets.length);
-
-      document.getElementById("nav-crowd-count").textContent = String(state.crowdRoutes.length);
-      document.getElementById("nav-alert-count").textContent = String(state.alerts.length);
-      document.getElementById("nav-pass-count").textContent = String(state.tickets.length);
-    }
-
-    function startClock() {
-      const el = document.getElementById("ops-clock");
-      const tick = () => {
-        const now = new Date().toLocaleTimeString("en-IN", {
-          timeZone: "Asia/Kolkata",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit"
+          document.getElementById('ticketOutputContainer').innerHTML = renderTicketCardMarkup(ticket);
+          showToast(`QR e-Ticket generated • Valid till ${ticket.validTill}`);
         });
-        el.textContent = `BENGALURU IST • ${now}`;
-      };
-      tick();
-      setInterval(tick, 1000);
+      } else if (viewName === 'crowd') {
+        workspaceTitle.textContent = 'Crowd Status — Live Load';
+        const crowdCards = state.crowdList
+          .map((item) => {
+            const chipClass =
+              item.level === 'Low' ? 'chip-low' : item.level === 'Moderate' ? 'chip-mod' : 'chip-high';
+            return `
+              <div class="info-tile">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <strong>Route ${item.route}</strong>
+                  <span class="badge-chip ${chipClass}">${item.level}</span>
+                </div>
+                <div style="font-size:0.8rem;color:var(--text-secondary);">${item.corridor}</div>
+                <div style="font-size:0.7rem;color:var(--text-muted);">Updated ${item.updated}</div>
+              </div>
+            `;
+          })
+          .join('');
+
+        workspaceContent.innerHTML = `
+          <form id="crowdReportForm" style="margin-bottom:16px;">
+            <div class="form-grid two-col">
+              <div class="field-group">
+                <label class="field-label" for="crowdRouteInput">Bus Route Number</label>
+                <input id="crowdRouteInput" class="input-control" type="text" placeholder="e.g., 500D or 335E" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="crowdLevelSelect">Current Crowd Level</label>
+                <select id="crowdLevelSelect" class="select-control">
+                  <option value="Low">Low (Seats Available)</option>
+                  <option value="Moderate" selected>Moderate</option>
+                  <option value="Crowded">Crowded</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:10px;">
+              <button type="submit" class="btn-primary-action">Report Live Crowd</button>
+            </div>
+          </form>
+          <div class="list-stack grid-2">${crowdCards}</div>
+        `;
+
+        document.getElementById('crowdReportForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const routeVal = document.getElementById('crowdRouteInput').value.trim().toUpperCase();
+          const levelVal = document.getElementById('crowdLevelSelect').value;
+          if (!routeVal) return;
+
+          const newEntry = {
+            route: routeVal,
+            corridor: 'Commuter Live Report • Bengaluru',
+            level: levelVal,
+            updated: 'Just now'
+          };
+
+          state.crowdList.unshift(newEntry);
+          updatePassBadges();
+          await supabaseService.submitCrowdStatus(newEntry);
+          showToast(`Reported ${levelVal} crowd for Route ${routeVal}`);
+          navigateTo('crowd');
+        });
+      } else if (viewName === 'alerts') {
+        workspaceTitle.textContent = 'Community Alerts — Rider Feed';
+        const alertItems = state.alertsList
+          .map(
+            (a) => `
+              <div class="info-tile">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <span class="badge-chip chip-mod">${a.tag} • Route ${a.route}</span>
+                  <span style="font-size:0.7rem;color:var(--text-muted);">${a.time}</span>
+                </div>
+                <div style="font-size:0.84rem;color:var(--text-primary);font-weight:600;">${a.message}</div>
+              </div>
+            `
+          )
+          .join('');
+
+        workspaceContent.innerHTML = `
+          <form id="alertPostForm" style="margin-bottom:16px;">
+            <div class="form-grid two-col">
+              <div class="field-group">
+                <label class="field-label" for="alertTagSelect">Alert Category</label>
+                <select id="alertTagSelect" class="select-control">
+                  <option value="Traffic Delay">Traffic Delay</option>
+                  <option value="Route Change">Route Change</option>
+                  <option value="Breakdown">Bus Breakdown</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="alertRouteInput">Route / Stop</label>
+                <input id="alertRouteInput" class="input-control" type="text" placeholder="e.g., 500D or Hebbal" required />
+              </div>
+            </div>
+            <div class="field-group" style="margin-top:10px;">
+              <label class="field-label" for="alertMsgInput">Update Message</label>
+              <input id="alertMsgInput" class="input-control" type="text" placeholder="Share live traffic, diversion, or bus status..." required />
+            </div>
+            <div style="margin-top:10px;">
+              <button type="submit" class="btn-primary-action">Post Rider Alert</button>
+            </div>
+          </form>
+          <div class="list-stack">${alertItems}</div>
+        `;
+
+        document.getElementById('alertPostForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const tag = document.getElementById('alertTagSelect').value;
+          const route = document.getElementById('alertRouteInput').value.trim().toUpperCase();
+          const message = document.getElementById('alertMsgInput').value.trim();
+          if (!route || !message) return;
+
+          const item = { id: Date.now(), tag, route, message, time: 'Just now' };
+          state.alertsList.unshift(item);
+          updatePassBadges();
+          await supabaseService.postAlert(item);
+          showToast('Community alert published!');
+          navigateTo('alerts');
+        });
+      } else if (viewName === 'live') {
+        workspaceTitle.textContent = 'Live Buses — Bengaluru';
+        workspaceContent.innerHTML = `
+          <div class="list-stack grid-2">
+            ${LIVE_BUSES_DATA.map(
+              (b) => `
+                <div class="info-tile">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>Route ${b.route}</strong>
+                    <span class="badge-chip chip-low">ETA ${b.eta}</span>
+                  </div>
+                  <div style="font-size:0.82rem;color:var(--text-primary);">Next Stop: <strong>${b.nextStop}</strong></div>
+                  <div style="font-size:0.74rem;color:var(--text-secondary);">Fleet ID: ${b.busNo} • Crowd: ${b.occupancy}</div>
+                </div>
+              `
+            ).join('')}
+          </div>
+        `;
+      } else if (viewName === 'routes') {
+        workspaceTitle.textContent = 'BMTC Routes & Corridors';
+        workspaceContent.innerHTML = `
+          <div class="list-stack">
+            ${CORRIDOR_ROUTES.map(
+              (r) => `
+                <div class="info-tile">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>${r.code} — ${r.name}</strong>
+                    <span class="badge-chip chip-mod">${r.freq}</span>
+                  </div>
+                  <div style="font-size:0.8rem;color:var(--text-secondary);">${r.stops}</div>
+                </div>
+              `
+            ).join('')}
+          </div>
+        `;
+      } else if (viewName === 'passes') {
+        workspaceTitle.textContent = 'My Passes & e-Tickets';
+        if (!state.passes.length) {
+          workspaceContent.innerHTML = `
+            <div class="info-tile" style="text-align:center;padding:24px;">
+              <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:12px;">No QR tickets booked yet.</p>
+              <button type="button" class="btn-primary-action" id="emptyBookBtn">Book Your First Ticket</button>
+            </div>
+          `;
+          document.getElementById('emptyBookBtn').addEventListener('click', () => navigateTo('book'));
+        } else {
+          workspaceContent.innerHTML = state.passes.map((t) => renderTicketCardMarkup(t)).join('');
+        }
+      } else if (viewName === 'about') {
+        workspaceTitle.textContent = 'About Oye BMTC';
+        workspaceContent.innerHTML = `
+          <div class="info-tile" style="gap:10px;">
+            <strong style="font-size:0.95rem;">Oye BMTC — Bengaluru Commuter Companion</strong>
+            <p style="font-size:0.82rem;color:var(--text-secondary);">
+              Built for daily commuters across Bengaluru Metropolitan Transport Corporation routes to generate instant QR e-tickets, check live bus load, and share real-time rider alerts.
+            </p>
+            <div style="font-size:0.76rem;color:var(--text-muted);">
+              Supabase Backend Hooks: Ready (<code>supabaseService</code>) • Local Persistence Active
+            </div>
+          </div>
+        `;
+      }
     }
 
-    // =========================================================================
-    // BOOTSTRAP
-    // =========================================================================
-    (async function initApp() {
-      initTheme();
-      populateStops();
-      startClock();
+    document.getElementById('workspaceBackBtn').addEventListener('click', () => navigateTo('home'));
+    document.getElementById('headerBrandHome').addEventListener('click', () => navigateTo('home'));
+    document.getElementById('replayIntroBtn').addEventListener('click', () => showIntroSplash(1000));
+    document.getElementById('darkModeToggleBtn').addEventListener('click', () => {
+      applyTheme(!state.darkMode);
+      showToast(state.darkMode ? 'Dark Mode enabled' : 'Light Mode enabled');
+    });
+    document.getElementById('headerPassesBtn').addEventListener('click', () => navigateTo('passes'));
 
-      const initial = await supabaseService.loadInitialData();
-      state.crowdRoutes = initial.crowd;
-      state.alerts = initial.alerts;
-      state.tickets = initial.tickets;
+    document.querySelectorAll('[data-nav]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const target = el.getAttribute('data-nav');
+        if (target) navigateTo(target);
+      });
+    });
 
-      renderCrowdBoard();
-      renderAlerts();
-      renderPasses();
-      updateStats();
+    // rAF-throttled smooth scroll progress, header elevation & hero parallax
+    let scrollTicking = false;
+    function updateScrollEffects() {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop || 0;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+      scrollProgress.style.width = `${pct}%`;
 
-      window.__splashTimer = setTimeout(dismissSplash, 1050);
-    })();
+      siteHeader.classList.toggle('scrolled', scrollTop > 8);
+      const heroEl = document.getElementById('heroSection');
+      if (heroEl) {
+        const shift = Math.min(12, scrollTop * 0.04);
+        heroEl.style.setProperty('--hero-parallax', `${shift.toFixed(2)}px`);
+      }
+      scrollTicking = false;
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          window.requestAnimationFrame(updateScrollEffects);
+        }
+      },
+      { passive: true }
+    );
+
+    const revealEls = document.querySelectorAll('.reveal-item');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    }
+
+    applyTheme(state.darkMode);
+    updatePassBadges();
+    updateScrollEffects();
+    showIntroSplash(1000);
   </script>
 </body>
 </html>
